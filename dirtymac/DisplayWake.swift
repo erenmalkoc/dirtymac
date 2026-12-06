@@ -18,10 +18,19 @@ nonisolated protocol DisplayWakeHolding: AnyObject {
 }
 
 nonisolated final class SystemDisplayWake: DisplayWakeHolding {
+    /// The names the assertions go by in `pmset -g assertions`.
+    static let lockReason = "dirtymac is locking the keyboard"
+    static let stayReason = "dirtymac is keeping the screen awake"
+
+    private let reason: String
     private var assertionID: IOPMAssertionID = 0
     private var held = false
 
     var isHeld: Bool { held }
+
+    init(reason: String = SystemDisplayWake.lockReason) {
+        self.reason = reason
+    }
 
     @discardableResult
     func hold() -> Bool {
@@ -29,7 +38,7 @@ nonisolated final class SystemDisplayWake: DisplayWakeHolding {
         let result = IOPMAssertionCreateWithName(
             kIOPMAssertPreventUserIdleDisplaySleep as CFString,
             IOPMAssertionLevel(kIOPMAssertionLevelOn),
-            "dirtymac is locking the keyboard" as CFString,
+            reason as CFString,
             &assertionID
         )
         held = result == kIOReturnSuccess
