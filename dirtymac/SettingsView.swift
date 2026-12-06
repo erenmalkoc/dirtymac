@@ -730,6 +730,9 @@ struct SettingsView: View {
                     .disabled(updates.status == .checking)
 
                     updateStatus
+                        .font(.callout)
+                        .foregroundStyle(.secondary)
+                        .fixedSize(horizontal: false, vertical: true)
                 }
             }
         }
@@ -744,7 +747,7 @@ struct SettingsView: View {
         case .checking:
             Text("Checking…")
         case .upToDate:
-            Text("dirtymac is up to date.")
+            Text("dirtymac is up to date :)")
         case .failed:
             Text("Couldn't check for updates. Try again later.")
         case .idle:

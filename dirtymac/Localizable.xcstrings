@@ -4820,113 +4820,6 @@
         }
       }
     },
-    "dirtymac is up to date.": {
-      "comment": "Result of a manual update check when no newer version exists.",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "dirtymac ist auf dem neuesten Stand."
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "dirtymac is up to date."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "dirtymac está actualizado."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "dirtymac est à jour."
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "dirtymac sudah yang terbaru."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "dirtymac è aggiornato."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "dirtymac は最新です。"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "dirtymac이 최신 버전입니다."
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "dirtymac is up-to-date."
-          }
-        },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "dirtymac jest aktualny."
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "O dirtymac está atualizado."
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "dirtymac обновлён до последней версии."
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "dirtymac güncel."
-          }
-        },
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "dirtymac оновлено до останньої версії."
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "dirtymac đã là bản mới nhất."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "dirtymac 已是最新版本。"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "dirtymac 已是最新版本。"
-          }
-        }
-      }
-    },
     "dirtymac lives in your menu bar, up here.": {
       "comment": "Onboarding step 1 hint pointing at the menu bar. Keep 'dirtymac' untranslated.",
       "localizations": {
@@ -16693,6 +16586,113 @@
           "stringUnit": {
             "state": "translated",
             "value": "鍵盤鎖定期間，可用白色或黑色蓋住螢幕。在設定中開啟。"
+          }
+        }
+      }
+    },
+    "dirtymac is up to date :)": {
+      "comment": "Result of a manual update check when no newer version exists. Ends with a smiley on purpose.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "dirtymac ist auf dem neuesten Stand :)"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "dirtymac is up to date :)"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "dirtymac está actualizado :)"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "dirtymac est à jour :)"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "dirtymac sudah yang terbaru :)"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "dirtymac è aggiornato :)"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "dirtymac は最新です :)"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "dirtymac이 최신 버전입니다 :)"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "dirtymac is up-to-date :)"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "dirtymac jest aktualny :)"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O dirtymac está atualizado :)"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "dirtymac актуален :)"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "dirtymac güncel :)"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "dirtymac актуальний :)"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "dirtymac đã là bản mới nhất :)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "dirtymac 已是最新版本 :)"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "dirtymac 已是最新版本 :)"
           }
         }
       }

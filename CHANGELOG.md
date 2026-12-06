@@ -15,6 +15,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **What's New** shows both for people updating from an earlier version.
 - 14 new texts in all 17 languages.
 
+### Changed
+- **A friendlier answer to Check now.** When no newer version exists Settings says "dirtymac is up to date :)" (in small, quiet type next to the button) instead of the plain "dirtymac is up to date.", in all 17 languages.
+
 ## [1.4.7] - 2026-11-24
 
 ### Changed
