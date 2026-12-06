@@ -16375,6 +16375,327 @@
           }
         }
       }
+    },
+    "Plain screen while locked": {
+      "comment": "What's New title: a white or black cover over the screens while the keyboard is locked.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Einfarbiger Bildschirm während der Sperre"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plain screen while locked"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pantalla lisa durante el bloqueo"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Écran uni pendant le verrouillage"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Layar polos saat terkunci"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schermo a tinta unita durante il blocco"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ロック中は単色の画面"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "잠금 중 단색 화면"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Effen scherm tijdens de vergrendeling"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jednolity ekran podczas blokady"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tela lisa durante o bloqueio"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Однотонный экран во время блокировки"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kilitliyken düz ekran"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Однотонний екран під час блокування"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Màn hình đơn sắc khi đang khóa"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "锁定期间的纯色屏幕"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "鎖定期間的純色螢幕"
+          }
+        }
+      }
+    },
+    "Choose 15 minutes up to 8 hours in the panel or the right-click menu. The screen stays on, with nothing locked.": {
+      "comment": "What's New detail for Keep the screen awake: the timed keep-awake that needs no lock.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wähle im Fenster oder im Rechtsklick-Menü 15 Minuten bis 8 Stunden. Der Bildschirm bleibt an, ohne dass etwas gesperrt wird."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose 15 minutes up to 8 hours in the panel or the right-click menu. The screen stays on, with nothing locked."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Elige de 15 minutos a 8 horas en el panel o en el menú del clic derecho. La pantalla sigue encendida sin bloquear nada."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choisissez de 15 minutes à 8 heures dans le panneau ou le menu du clic droit. L'écran reste allumé sans rien verrouiller."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pilih 15 menit hingga 8 jam di panel atau menu klik kanan. Layar tetap menyala tanpa mengunci apa pun."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Scegli da 15 minuti a 8 ore nel pannello o nel menu del clic destro. Lo schermo resta acceso senza bloccare nulla."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "パネルまたは右クリックメニューで15分から8時間まで選べます。何もロックせずに、画面がつけっぱなしになります。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "패널이나 오른쪽 클릭 메뉴에서 15분부터 8시간까지 고르세요. 아무것도 잠그지 않고 화면이 켜진 상태로 유지됩니다."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kies 15 minuten tot 8 uur in het paneel of in het rechtsklikmenu. Het scherm blijft aan zonder dat er iets wordt vergrendeld."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wybierz od 15 minut do 8 godzin w panelu lub w menu prawego przycisku. Ekran pozostaje włączony, nic nie jest blokowane."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Escolha de 15 minutos a 8 horas no painel ou no menu do clique direito. A tela continua ativa, sem bloquear nada."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Выберите от 15 минут до 8 часов в панели или в меню правого клика. Экран остаётся включённым, ничего не блокируя."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Panelden ya da sağ tık menüsünden 15 dakikadan 8 saate kadar bir süre seç. Hiçbir şey kilitlenmeden ekran açık kalır."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Виберіть від 15 хвилин до 8 годин у панелі або в меню правої кнопки. Екран залишається ввімкненим, нічого не блокуючи."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chọn từ 15 phút đến 8 giờ trong bảng điều khiển hoặc menu chuột phải. Màn hình vẫn sáng mà không khóa gì cả."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在面板或右键菜单中选择 15 分钟到 8 小时，屏幕保持常亮，无需锁定任何东西。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在面板或右鍵選單中選擇 15 分鐘到 8 小時，螢幕保持常亮，不需要鎖定任何東西。"
+          }
+        }
+      }
+    },
+    "Cover your screens with white or black while the keyboard is locked. Turn it on in Settings.": {
+      "comment": "What's New detail for the plain screen cover while locked.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Decke deine Bildschirme während der Sperre weiß oder schwarz ab. Aktiviere es in den Einstellungen."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cover your screens with white or black while the keyboard is locked. Turn it on in Settings."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cubre tus pantallas de blanco o negro mientras el teclado está bloqueado. Actívalo en Ajustes."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recouvrez vos écrans de blanc ou de noir pendant le verrouillage du clavier. Activez-le dans les Réglages."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tutupi layar dengan warna putih atau hitam saat keyboard terkunci. Aktifkan di Pengaturan."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copri gli schermi di bianco o di nero mentre la tastiera è bloccata. Attivalo nelle Impostazioni."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "キーボードのロック中、画面を白または黒で覆えます。設定でオンにしてください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "키보드가 잠긴 동안 화면을 흰색이나 검은색으로 덮을 수 있습니다. 설정에서 켜세요."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bedek je schermen wit of zwart terwijl het toetsenbord vergrendeld is. Zet het aan in de instellingen."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zakryj ekrany na biało lub na czarno, gdy klawiatura jest zablokowana. Włączysz to w Ustawieniach."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cubra as telas de branco ou preto enquanto o teclado está bloqueado. Ative em Ajustes."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Закрывайте экраны белым или чёрным цветом, пока клавиатура заблокирована. Включается в настройках."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Klavye kilitliyken ekranlarını beyaz ya da siyahla kapla. Ayarlar'dan açabilirsin."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Закривайте екрани білим або чорним кольором, поки клавіатуру заблоковано. Вмикається в налаштуваннях."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Phủ màn hình bằng màu trắng hoặc đen khi bàn phím đang bị khóa. Bật trong Cài đặt."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "键盘锁定期间，可用白色或黑色盖住屏幕。在设置中开启。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "鍵盤鎖定期間，可用白色或黑色蓋住螢幕。在設定中開啟。"
+          }
+        }
+      }
     }
   },
   "version": "1.0"
