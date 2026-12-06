@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+- **Keep the screen awake without locking.** For a recipe, a video, a dashboard or a presentation: a **Keep screen awake…** menu in the panel (15 minutes, 30 minutes, 1, 2, 4 or 8 hours) and a **Keep screen awake for** submenu in the right-click menu. The screen does not dim, go to sleep or start the screen saver until the time is up or you press **Stop**. It is always timed, so it cannot be left on by accident, and it needs no Accessibility permission. While it runs the panel shows the time left, the menu bar icon's tooltip and VoiceOver label say when it ends, and the right-click menu offers to end it. It is the same keep-awake a lock uses, under its own name in `pmset -g assertions`, and a lock and a stay do not end each other. No new icon: the state is in the panel, the menu and the tooltip.
+- **A plain white or black screen while the keyboard is locked.** Settings → While locked → **Screen while locked**: Unchanged (the default, how every lock worked before), White or Black. It covers every screen, the Dock included, and makes smudges easy to see while cleaning. The menu bar stays, like the pointer shield, so the menu bar icon and the panel can always end the lock. It comes down with the lock whichever way it ends, and follows a monitor plugged in during a lock.
+- 11 new texts in all 17 languages.
+
 ## [1.4.7] - 2026-11-24
 
 ### Changed

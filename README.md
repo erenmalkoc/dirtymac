@@ -19,6 +19,8 @@ Wiping crumbs out of a MacBook keyboard usually means dragging a Finder window f
 - Universal hold-Esc emergency exit (3 seconds) — works even in full lockdown, and finishes when you let go so no stray Esc reaches your app
 - Warns when another app holds Secure Input (password fields, Terminal's Secure Keyboard Entry) and keys get past the lock
 - The lock ends by itself when the Mac sleeps, the screen locks or users switch. To keep that from happening in the middle of a cleaning, the screen is kept awake while the keyboard is locked (Settings → While locked, on by default)
+- Optional plain white or black screen over every screen while the keyboard is locked, which makes smudges easy to see (Settings → While locked → Screen while locked, off by default). The menu bar stays, so the lock can always be ended
+- **Keep screen awake** without locking anything: pick 15 minutes up to 8 hours in the panel or in the right-click menu, and the screen does not dim, sleep or start the screen saver until the time is up or you stop it
 - Optional sound cues for lock, the Esc hold, the last seconds before auto-unlock, and unlock
 - VoiceOver announces the lock, the countdowns and the unlock, and Reduce motion is respected
 - Optional start delay (3, 5 or 10 seconds, cancellable) so you can take your hands off the keyboard before it locks
@@ -27,7 +29,7 @@ Wiping crumbs out of a MacBook keyboard usually means dragging a Finder window f
 - Optional open at login, offered during onboarding
 - One-time What's New window after each update
 - Guided first-launch onboarding with live Accessibility-permission status
-- Status item: single-click opens the popover, right-click shows an Open / Lock for (1 min to 8 hours) / Quit menu
+- Status item: single-click opens the popover, right-click shows an Open / Lock for (1 min to 8 hours) / Keep screen awake for (15 min to 8 hours) / Quit menu
 - Live elapsed-time display and auto-unlock countdown while locked, in the panel and beside the menu bar icon, and a 3-2-1 countdown while you hold Esc to unlock
 - Auto re-enables the event tap if macOS times it out
 - Settings with light / dark override and 17-language UI (runtime switching, no relaunch)
