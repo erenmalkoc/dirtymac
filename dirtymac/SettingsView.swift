@@ -147,6 +147,8 @@ struct LockConfiguration: Equatable {
         static let startDelaySeconds = "lockStartDelaySeconds"
         static let guardPointer = "guardPointerWhileLocked"
         static let suppressGestures = "suppressGesturesWhileLocked"
+        /// What covers the screens while locked: off, white or black.
+        static let screenCover = "screenCoverWhileLocked"
         /// Minutes after midnight the lock ends at, -1 for none ("Until 17:30").
         static let autoUnlockAtMinutes = "autoUnlockAtMinutes"
         /// Whether the timer is entered by hand ("Custom…") and not one of the offered lengths.
@@ -179,6 +181,10 @@ struct LockConfiguration: Equatable {
     var autoUnlockAtMinutes: Int?
     /// The timer was entered by hand rather than picked from the list. Only the entry box cares.
     var autoUnlockCustom = false
+    /// What covers the screens while locked. Applies to every lock, Basic
+    /// included, like keepDisplayAwake: it hides nothing that was not meant
+    /// to be hidden and the menu bar stays, so it is no safety matter.
+    var screenCover: LockScreenCover = .off
 
     /// What the Settings picker offers.
     static let startDelayChoices = [0, 3, 5, 10]
@@ -289,7 +295,8 @@ struct LockConfiguration: Equatable {
                 guardPointer: guardPointer,
                 suppressGestures: suppressGestures,
                 autoUnlockAtMinutes: autoUnlockAtMinutes,
-                autoUnlockCustom: autoUnlockCustom
+                autoUnlockCustom: autoUnlockCustom,
+                screenCover: screenCover
             )
         }
         var c = self
@@ -331,7 +338,8 @@ struct LockConfiguration: Equatable {
                 let minutes = d.integer(forKey: Key.autoUnlockAtMinutes)
                 return (0..<24 * 60).contains(minutes) ? minutes : nil
             }(),
-            autoUnlockCustom: boolOr(Key.autoUnlockCustom, false)
+            autoUnlockCustom: boolOr(Key.autoUnlockCustom, false),
+            screenCover: LockScreenCover(rawValue: d.string(forKey: Key.screenCover) ?? "") ?? .off
         )
         return cfg.effective
     }

@@ -158,6 +158,25 @@ final class FakeShield: PointerShielding {
     }
 }
 
+/// Records what covers the screens and when it comes down.
+final class FakeCover: ScreenCovering {
+    private(set) var showCalls = 0
+    private(set) var hideCalls = 0
+    private(set) var shown: LockScreenCover = .off
+
+    var isShown: Bool { shown != .off }
+
+    func show(_ cover: LockScreenCover) {
+        showCalls += 1
+        shown = cover
+    }
+
+    func hide() {
+        hideCalls += 1
+        shown = .off
+    }
+}
+
 /// Counts how often the gestures are turned off and back on.
 final class FakeGestures: GestureSuppressing {
     private(set) var suppressCalls = 0
@@ -185,6 +204,7 @@ final class BlockerRig {
     let displayWake = FakeDisplayWake()
     let shield = FakeShield()
     let gestures = FakeGestures()
+    let cover = FakeCover()
     lazy var blocker = KeyboardBlocker(
         tap: tap,
         permission: permission,
@@ -193,6 +213,7 @@ final class BlockerRig {
         sounds: sounds,
         displayWake: displayWake,
         shield: shield,
-        gestures: gestures
+        gestures: gestures,
+        cover: cover
     )
 }
