@@ -9,6 +9,8 @@ struct MainView: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @EnvironmentObject private var blocker: KeyboardBlocker
     @EnvironmentObject private var updates: UpdateChecker
+    /// Keeping the screen on without a lock. Passed in so a test can use its own.
+    @ObservedObject private var stay: ScreenStay
     @Binding var showingSettings: Bool
     @State private var confirmLockdown: Bool
     /// The confirmation before a lock longer than an hour (the mouse stays free).
@@ -21,8 +23,12 @@ struct MainView: View {
     /// `confirming` and `configuration` exist so the confirmation can be
     /// built in a test. The app uses the defaults: not confirming, and the
     /// stored settings.
-    init(showingSettings: Binding<Bool>, confirming: Bool = false, confirmingLong: Bool = false, configuration: LockConfiguration? = nil) {
+    init(
+        showingSettings: Binding<Bool>, confirming: Bool = false, confirmingLong: Bool = false,
+        configuration: LockConfiguration? = nil, stay: ScreenStay = .shared
+    ) {
         _showingSettings = showingSettings
+        _stay = ObservedObject(wrappedValue: stay)
         _confirmLockdown = State(initialValue: confirming)
         _confirmLongLock = State(initialValue: confirmingLong)
         configurationOverride = configuration
@@ -49,6 +55,19 @@ struct MainView: View {
                 .padding(.vertical, 22)
                 .padding(.horizontal, 18)
                 .animation(MotionPolicy.animation(.easeInOut(duration: 0.2), reduceMotion: reduceMotion), value: confirmLockdown)
+
+            // Not while the keyboard is locked or a confirmation is open: those screens are for one thing.
+            // While a lock waits to start the row keeps its place but is out of reach, so the panel
+            // keeps its height through the countdown.
+            if Self.showsScreenStay(isLocked: blocker.isActive, confirming: confirmLockdown || confirmLongLock) {
+                let waiting = blocker.lockCountdown != nil
+                ScreenStayRow(stay: stay)
+                    .padding(.horizontal, 18)
+                    .padding(.bottom, 16)
+                    .opacity(waiting ? 0 : 1)
+                    .allowsHitTesting(!waiting)
+                    .accessibilityHidden(waiting)
+            }
 
             Divider()
 
@@ -114,6 +133,12 @@ struct MainView: View {
         } else {
             permissionPrompt
         }
+    }
+
+    /// The row that keeps the screen on without a lock is there while nothing else
+    /// is going on in the panel. (During a start delay it stays laid out, unseen.)
+    static func showsScreenStay(isLocked: Bool, confirming: Bool) -> Bool {
+        !isLocked && !confirming
     }
 
     /// A running lock always keeps its stop control, even if the

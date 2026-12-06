@@ -26,6 +26,9 @@ final class ScreenStay: ObservableObject {
     private let now: () -> Date
     private var ticker: LockTimer?
 
+    /// The one the app and its panel share.
+    static let shared = ScreenStay()
+
     var isActive: Bool { endsAt != nil }
 
     /// `now` is the wall clock, not the scheduler's: a Mac that slept through

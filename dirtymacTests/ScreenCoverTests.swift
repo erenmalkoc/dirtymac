@@ -193,21 +193,37 @@ final class ScreenCoverTests: XCTestCase {
         return true
     }
 
+    /// Windows of this process on screen at the cover's level, as the window server lists them.
+    /// Matched by owner and level, not by window number: the system hands a number out again
+    /// once its window is gone, which made a check by number fail in a full run.
+    private func ownCoverWindowsOnScreen() -> [[String: Any]] {
+        let info = CGWindowListCopyWindowInfo([.optionOnScreenOnly], kCGNullWindowID) as? [[String: Any]] ?? []
+        return info.filter {
+            ($0[kCGWindowOwnerPID as String] as? NSNumber)?.int32Value == ProcessInfo.processInfo.processIdentifier
+                && ($0[kCGWindowLayer as String] as? NSNumber)?.intValue == ShieldGeometry.level.rawValue
+        }
+    }
+
     func testTheWindowsReallyAreOnScreenAndGoAgain() throws {
         try skipWithoutAScreen()
         let cover = ScreenCover()
         defer { cover.hide() }
-        func onScreenNumbers() -> Set<Int> {
-            let info = CGWindowListCopyWindowInfo([.optionOnScreenOnly], kCGNullWindowID) as? [[String: Any]] ?? []
-            return Set(info.compactMap { ($0[kCGWindowNumber as String] as? NSNumber)?.intValue })
-        }
+        XCTAssertTrue(waitUntil { ownCoverWindowsOnScreen().isEmpty }, "nothing of ours covers a screen to begin with")
         cover.show(.white)
-        let numbers = Set(cover.windows.map(\.windowNumber))
-        XCTAssertEqual(numbers.count, NSScreen.screens.count)
+        XCTAssertEqual(cover.windows.count, NSScreen.screens.count)
         XCTAssertTrue(cover.windows.allSatisfy(\.isVisible))
-        XCTAssertTrue(waitUntil { numbers.isSubset(of: onScreenNumbers()) }, "the window server lists every cover as on screen")
+        XCTAssertTrue(
+            waitUntil { ownCoverWindowsOnScreen().count == NSScreen.screens.count },
+            "the window server lists one cover per screen, found \(ownCoverWindowsOnScreen().count)"
+        )
+        for window in ownCoverWindowsOnScreen() {
+            XCTAssertEqual((window[kCGWindowAlpha as String] as? NSNumber)?.doubleValue, 1, "fully opaque")
+        }
         cover.hide()
-        XCTAssertTrue(waitUntil { numbers.isDisjoint(with: onScreenNumbers()) }, "and none once it is hidden")
+        XCTAssertTrue(
+            waitUntil { ownCoverWindowsOnScreen().isEmpty },
+            "none once it is hidden, but \(ownCoverWindowsOnScreen().count) are left"
+        )
     }
 
     func testAskingForOffTakesAnyCoverAway() throws {
