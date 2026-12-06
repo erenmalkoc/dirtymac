@@ -1,4 +1,5 @@
 import XCTest
+import SwiftUI
 import AppKit
 @testable import dirtymac
 
@@ -246,6 +247,46 @@ final class ScreenCoverTests: XCTestCase {
         XCTAssertEqual(cover.windows.count, NSScreen.screens.count)
         XCTAssertFalse(zip(before, cover.windows).contains { $0 === $1 }, "rebuilt for the new screens")
         XCTAssertTrue(cover.windows.allSatisfy { $0.backgroundColor == .white })
+    }
+
+    // MARK: Settings
+
+    private func settings(language: String, cover: LockScreenCover = .off) throws -> NSHostingView<some View> {
+        let defaults = try TestDefaults.make(self)
+        defaults.set(LockMode.advanced.rawValue, forKey: LockConfiguration.Key.mode)
+        defaults.set(cover.rawValue, forKey: LockConfiguration.Key.screenCover)
+        let rig = BlockerRig()
+        return ViewHost.host(
+            SettingsView(isPresented: .constant(true), maxContentHeight: 10_000)
+                .defaultAppStorage(defaults)
+                .environmentObject(rig.blocker)
+                .environmentObject(UpdateChecker(defaults: defaults, currentVersion: "1.5.0"))
+                .environment(\.locale, Locale(identifier: language))
+        )
+    }
+
+    func testSettingsOfferTheChoiceInEveryLanguage() throws {
+        let languages = LanguagePreference.allCases.filter { $0 != .system }.map(\.rawValue)
+        var heights: [String: CGFloat] = [:]
+        for language in languages {
+            let view = try settings(language: language, cover: .white)
+            heights[language] = view.frame.height
+            ViewHost.snapshot(view, named: "cover-settings-\(language)")
+            XCTAssertGreaterThan(view.frame.height, 300, language)
+        }
+        XCTAssertEqual(heights.count, languages.count)
+    }
+
+    func testTheLabelsAreTranslatedAndNeverTheRawKey() throws {
+        for language in LanguagePreference.allCases.filter({ $0 != .system && $0 != .en }) {
+            let path = try XCTUnwrap(Bundle.main.path(forResource: language.rawValue, ofType: "lproj"))
+            let bundle = try XCTUnwrap(Bundle(path: path))
+            for key in ["Screen while locked", "Unchanged", "White", "Black"] {
+                let shown = bundle.localizedString(forKey: key, value: "<missing>", table: "Localizable")
+                XCTAssertNotEqual(shown, "<missing>", "\(language.rawValue): \(key)")
+                XCTAssertNotEqual(shown, key, "\(language.rawValue): \(key) is still English")
+            }
+        }
     }
 
     func testAClickOnTheCoverIsNoClickOnDirtymac() {

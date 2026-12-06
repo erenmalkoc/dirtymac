@@ -371,6 +371,7 @@ struct SettingsView: View {
     @AppStorage(LockConfiguration.Key.startDelaySeconds) private var startDelaySeconds = 0
     @AppStorage(LockConfiguration.Key.guardPointer) private var guardPointer = true
     @AppStorage(LockConfiguration.Key.suppressGestures) private var suppressGestures = true
+    @AppStorage(LockConfiguration.Key.screenCover) private var screenCover: LockScreenCover = .off
     @Binding var isPresented: Bool
     /// The in-app language (set by the popover), for the duration labels.
     @Environment(\.locale) private var locale
@@ -501,6 +502,24 @@ struct SettingsView: View {
                     .toggleStyle(.switch)
                     .controlSize(.small)
                 Text("Stops the screen from dimming or going to sleep while the keyboard is locked, so the screen saver or a screen lock does not end the lock.")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                    .fixedSize(horizontal: false, vertical: true)
+
+                HStack {
+                    Text("Screen while locked")
+                        .font(.callout)
+                    Spacer()
+                    Picker("Screen while locked", selection: $screenCover) {
+                        ForEach(LockScreenCover.allCases) { cover in
+                            Text(cover.label).tag(cover)
+                        }
+                    }
+                    .pickerStyle(.menu)
+                    .labelsHidden()
+                    .fixedSize()
+                }
+                Text("Covers every screen with one plain color while the keyboard is locked, which also makes smudges easy to see. The menu bar stays, so the lock can always be ended.")
                     .font(.caption)
                     .foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)
