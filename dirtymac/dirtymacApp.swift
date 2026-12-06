@@ -32,6 +32,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private(set) lazy var quickLock = QuickLockController(blocker: blocker) { [weak self] in
         self?.showPopover()
     }
+    /// Keeping the screen on from the right-click menu. The panel and the menu share one stay.
+    private(set) lazy var screenStayMenu = ScreenStayMenuController()
+    private var screenStayObserver: AnyCancellable?
     private var updateObserver: AnyCancellable?
     private var lockTitleObserver: AnyCancellable?
     private var statusItemWidthRelease: DispatchWorkItem?
@@ -83,6 +86,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         setupPopover()
         setupStatusItem()
         observeLockState()
+        observeScreenStay()
         observeUpdates()
         observeLockTitle()
         observeAccessibilityOptions()
@@ -237,6 +241,15 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             locale: locale
         ) {
             menu.addItem(quick)
+        }
+
+        if let stayItem = screenStayMenu.makeMenuItem(
+            startTitle: String(localized: "Keep screen awake for", bundle: LanguagePreference.current.bundle),
+            stopTitle: String(localized: "Stop keeping the screen awake", bundle: LanguagePreference.current.bundle),
+            locale: locale,
+            allowStart: !blocker.isActive
+        ) {
+            menu.addItem(stayItem)
         }
 
         if let version = updates.availableVersion {
@@ -482,12 +495,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         guard let button = statusItem?.button else { return }
 
         let available = updates.availableVersion
-        var label = active
-            ? String(localized: "dirtymac — keyboard locked", bundle: LanguagePreference.current.bundle)
-            : "dirtymac"
-        if let available {
-            label += " — " + String(localized: "dirtymac \(available) is available.", bundle: LanguagePreference.current.bundle)
-        }
+        let label = Self.iconLabel(
+            locked: active, availableVersion: available, stayEnds: ScreenStay.shared.endsAt,
+            bundle: LanguagePreference.current.bundle,
+            locale: LanguagePreference.current.locale ?? Locale.current
+        )
         let image = Self.statusImage(active: active, badged: available != nil)
         image?.accessibilityDescription = label
         button.image = image
@@ -498,6 +510,35 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             MotionPolicy.iconBreathes(isLocked: active, reduceMotion: MotionPolicy.systemReducesMotion),
             on: button
         )
+    }
+
+    /// What the menu bar icon says to hover and to VoiceOver. A lock comes first: with one
+    /// running the screen is held anyway, so a stay that also runs is not worth a word.
+    static func iconLabel(
+        locked: Bool, availableVersion: String?, stayEnds: Date?, bundle: Bundle, locale: Locale
+    ) -> String {
+        var label = "dirtymac"
+        if locked {
+            label = String(localized: "dirtymac — keyboard locked", bundle: bundle)
+        } else if let stayEnds {
+            let time = ScreenStay.endTimeText(stayEnds, locale: locale)
+            label = String(localized: "dirtymac — screen awake until \(time)", bundle: bundle)
+        }
+        if let availableVersion {
+            label += " — " + String(localized: "dirtymac \(availableVersion) is available.", bundle: bundle)
+        }
+        return label
+    }
+
+    /// The icon's label follows the stay, which comes and goes without the lock.
+    private func observeScreenStay() {
+        screenStayObserver = ScreenStay.shared.$endsAt
+            .removeDuplicates()
+            .receive(on: RunLoop.main)
+            .sink { [weak self] _ in
+                guard let self else { return }
+                self.updateIcon(active: self.blocker.isActive)
+            }
     }
 
     /// The slow fade of the locked icon. Left out when the user asked for
