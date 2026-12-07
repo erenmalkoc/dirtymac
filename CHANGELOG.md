@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.5.2] - 2026-12-07
+
+### Changed
+- **The brightness hint has no icon any more.** In 1.5.1 its small sun sat right above the keep-awake row's sun and the two looked like one. The hint is now plain caption text, and the keep-awake row keeps the sun.
+
 ## [1.5.1] - 2026-12-07
 
 ### Added
