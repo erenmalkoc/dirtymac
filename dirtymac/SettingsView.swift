@@ -147,8 +147,6 @@ struct LockConfiguration: Equatable {
         static let startDelaySeconds = "lockStartDelaySeconds"
         static let guardPointer = "guardPointerWhileLocked"
         static let suppressGestures = "suppressGesturesWhileLocked"
-        /// What covers the screens while locked: off, white or black.
-        static let screenCover = "screenCoverWhileLocked"
         /// Minutes after midnight the lock ends at, -1 for none ("Until 17:30").
         static let autoUnlockAtMinutes = "autoUnlockAtMinutes"
         /// Whether the timer is entered by hand ("Custom…") and not one of the offered lengths.
@@ -181,10 +179,6 @@ struct LockConfiguration: Equatable {
     var autoUnlockAtMinutes: Int?
     /// The timer was entered by hand rather than picked from the list. Only the entry box cares.
     var autoUnlockCustom = false
-    /// What covers the screens while locked. Applies to every lock, Basic
-    /// included, like keepDisplayAwake: it hides nothing that was not meant
-    /// to be hidden and the menu bar stays, so it is no safety matter.
-    var screenCover: LockScreenCover = .off
 
     /// What the Settings picker offers.
     static let startDelayChoices = [0, 3, 5, 10]
@@ -295,8 +289,7 @@ struct LockConfiguration: Equatable {
                 guardPointer: guardPointer,
                 suppressGestures: suppressGestures,
                 autoUnlockAtMinutes: autoUnlockAtMinutes,
-                autoUnlockCustom: autoUnlockCustom,
-                screenCover: screenCover
+                autoUnlockCustom: autoUnlockCustom
             )
         }
         var c = self
@@ -338,8 +331,7 @@ struct LockConfiguration: Equatable {
                 let minutes = d.integer(forKey: Key.autoUnlockAtMinutes)
                 return (0..<24 * 60).contains(minutes) ? minutes : nil
             }(),
-            autoUnlockCustom: boolOr(Key.autoUnlockCustom, false),
-            screenCover: LockScreenCover(rawValue: d.string(forKey: Key.screenCover) ?? "") ?? .off
+            autoUnlockCustom: boolOr(Key.autoUnlockCustom, false)
         )
         return cfg.effective
     }
@@ -371,7 +363,6 @@ struct SettingsView: View {
     @AppStorage(LockConfiguration.Key.startDelaySeconds) private var startDelaySeconds = 0
     @AppStorage(LockConfiguration.Key.guardPointer) private var guardPointer = true
     @AppStorage(LockConfiguration.Key.suppressGestures) private var suppressGestures = true
-    @AppStorage(LockConfiguration.Key.screenCover) private var screenCover: LockScreenCover = .off
     @Binding var isPresented: Bool
     /// The in-app language (set by the popover), for the duration labels.
     @Environment(\.locale) private var locale
@@ -502,24 +493,6 @@ struct SettingsView: View {
                     .toggleStyle(.switch)
                     .controlSize(.small)
                 Text("Stops the screen from dimming or going to sleep while the keyboard is locked, so the screen saver or a screen lock does not end the lock.")
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
-                    .fixedSize(horizontal: false, vertical: true)
-
-                HStack {
-                    Text("Screen while locked")
-                        .font(.callout)
-                    Spacer()
-                    Picker("Screen while locked", selection: $screenCover) {
-                        ForEach(LockScreenCover.allCases) { cover in
-                            Text(cover.label).tag(cover)
-                        }
-                    }
-                    .pickerStyle(.menu)
-                    .labelsHidden()
-                    .fixedSize()
-                }
-                Text("Covers every screen with one plain color while the keyboard is locked, which also makes smudges easy to see. The menu bar stays, so the lock can always be ended.")
                     .font(.caption)
                     .foregroundStyle(.secondary)
                     .fixedSize(horizontal: false, vertical: true)

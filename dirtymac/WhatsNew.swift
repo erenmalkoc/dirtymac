@@ -28,16 +28,18 @@ enum WhatsNew {
     /// release without an entry shows no window to people who saw the
     /// one before it.
     static let catalog: [ReleaseNote] = [
+        ReleaseNote(version: "1.5.1", items: [
+            ReleaseNoteItem(
+                systemImage: "sun.min",
+                title: "Dim before you lock",
+                detail: "The panel now suggests turning the screen brightness down or off first. The white and black screen from 1.5.0 is gone."
+            ),
+        ]),
         ReleaseNote(version: "1.5.0", items: [
             ReleaseNoteItem(
                 systemImage: "sun.max",
                 title: "Keep the screen awake",
                 detail: "Choose 15 minutes up to 8 hours in the panel or the right-click menu. The screen stays on, with nothing locked."
-            ),
-            ReleaseNoteItem(
-                systemImage: "display",
-                title: "Plain screen while locked",
-                detail: "Cover your screens with white or black while the keyboard is locked. Turn it on in Settings."
             ),
         ]),
         ReleaseNote(version: "1.4.0", items: [

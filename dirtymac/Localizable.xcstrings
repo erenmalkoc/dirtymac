@@ -15092,541 +15092,6 @@
         }
       }
     },
-    "Screen while locked": {
-      "comment": "Settings picker label: what covers the screens while the keyboard is locked.",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bildschirm während der Sperre"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Screen while locked"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Pantalla durante el bloqueo"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Écran pendant le verrouillage"
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Layar saat terkunci"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Schermo durante il blocco"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ロック中の画面"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "잠금 중 화면"
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Scherm tijdens de vergrendeling"
-          }
-        },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ekran podczas blokady"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tela durante o bloqueio"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Экран во время блокировки"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kilitliyken ekran"
-          }
-        },
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Екран під час блокування"
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Màn hình khi đang khóa"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "锁定期间的屏幕"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "鎖定期間的螢幕"
-          }
-        }
-      }
-    },
-    "Unchanged": {
-      "comment": "Screen cover choice: the screens stay as they are while locked.",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Unverändert"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Unchanged"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sin cambios"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Inchangé"
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tidak diubah"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Invariato"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "そのまま"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "변경 없음"
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ongewijzigd"
-          }
-        },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bez zmian"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sem alteração"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Без изменений"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Olduğu gibi"
-          }
-        },
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Без змін"
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Giữ nguyên"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "不变"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "不變"
-          }
-        }
-      }
-    },
-    "White": {
-      "comment": "Screen cover choice: a plain white screen while locked.",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Weiß"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "White"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Blanco"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Blanc"
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Putih"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bianco"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "白"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "흰색"
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Wit"
-          }
-        },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Biały"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Branco"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Белый"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Beyaz"
-          }
-        },
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Білий"
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Trắng"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "白色"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "白色"
-          }
-        }
-      }
-    },
-    "Black": {
-      "comment": "Screen cover choice: a plain black screen while locked.",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Schwarz"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Black"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Negro"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Noir"
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Hitam"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nero"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "黒"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "검은색"
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Zwart"
-          }
-        },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Czarny"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Preto"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Чёрный"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Siyah"
-          }
-        },
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Чорний"
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Đen"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "黑色"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "黑色"
-          }
-        }
-      }
-    },
-    "Covers every screen with one plain color while the keyboard is locked, which also makes smudges easy to see. The menu bar stays, so the lock can always be ended.": {
-      "comment": "Settings caption under the screen cover picker.",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Deckt während der Sperre jeden Bildschirm mit einer einfarbigen Fläche ab. So sind auch Flecken gut zu sehen. Die Menüleiste bleibt sichtbar, damit sich die Sperre immer beenden lässt."
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Covers every screen with one plain color while the keyboard is locked, which also makes smudges easy to see. The menu bar stays, so the lock can always be ended."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Cubre cada pantalla con un solo color mientras el teclado está bloqueado, lo que también deja ver bien las manchas. La barra de menús permanece visible, así que el bloqueo siempre se puede terminar."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Recouvre chaque écran d'une seule couleur pendant le verrouillage du clavier, ce qui permet aussi de bien voir les traces. La barre des menus reste visible, le verrouillage peut donc toujours être arrêté."
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Menutupi setiap layar dengan satu warna polos saat keyboard terkunci, sehingga noda juga mudah terlihat. Bar menu tetap ada, jadi kunci selalu bisa diakhiri."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Copre ogni schermo con un unico colore mentre la tastiera è bloccata, così si vedono bene anche le macchie. La barra dei menu resta visibile, quindi il blocco può sempre essere terminato."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "キーボードがロックされている間、すべての画面を単色で覆います。汚れも見つけやすくなります。メニューバーはそのまま残るので、いつでもロックを解除できます。"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "키보드가 잠긴 동안 모든 화면을 한 가지 색으로 덮습니다. 얼룩도 잘 보입니다. 메뉴 막대는 그대로 남아 있어 언제든 잠금을 끝낼 수 있습니다."
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bedekt elk scherm met één effen kleur zolang het toetsenbord vergrendeld is, zodat je ook vlekken goed ziet. De menubalk blijft zichtbaar, dus de vergrendeling kan altijd worden beëindigd."
-          }
-        },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Gdy klawiatura jest zablokowana, zakrywa każdy ekran jednym kolorem, dzięki czemu łatwo zobaczyć smugi. Pasek menu pozostaje widoczny, więc blokadę zawsze można zakończyć."
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Cobre cada tela com uma cor lisa enquanto o teclado está bloqueado, o que também facilita ver manchas. A barra de menus continua visível, então o bloqueio sempre pode ser encerrado."
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Пока клавиатура заблокирована, закрывает каждый экран одним цветом, так легче заметить пятна. Строка меню остаётся на месте, поэтому блокировку всегда можно снять."
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Klavye kilitliyken her ekranı tek renkle kaplar. Böylece lekeler de kolayca görülür. Menü çubuğu açık kalır, kilit her zaman kaldırılabilir."
-          }
-        },
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Поки клавіатура заблокована, закриває кожен екран одним кольором, тож плями добре видно. Рядок меню залишається, тому блокування завжди можна зняти."
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Phủ mỗi màn hình bằng một màu đơn sắc khi bàn phím đang bị khóa, nhờ đó cũng dễ thấy vết bẩn. Thanh menu vẫn còn, nên bạn luôn có thể mở khóa."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "键盘锁定期间，用一种纯色盖住每块屏幕，也更容易看清污渍。菜单栏会保留，因此随时都能结束锁定。"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "鍵盤鎖定期間，以單一純色蓋住每個螢幕，也更容易看清污漬。選單列會保留，因此隨時都能結束鎖定。"
-          }
-        }
-      }
-    },
     "Keep screen awake…": {
       "comment": "Panel menu button: keeps the screen on for a length picked from the menu that opens, with no lock.",
       "localizations": {
@@ -16269,113 +15734,6 @@
         }
       }
     },
-    "Plain screen while locked": {
-      "comment": "What's New title: a white or black cover over the screens while the keyboard is locked.",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Einfarbiger Bildschirm während der Sperre"
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Plain screen while locked"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Pantalla lisa durante el bloqueo"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Écran uni pendant le verrouillage"
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Layar polos saat terkunci"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Schermo a tinta unita durante il blocco"
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ロック中は単色の画面"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "잠금 중 단색 화면"
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Effen scherm tijdens de vergrendeling"
-          }
-        },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Jednolity ekran podczas blokady"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tela lisa durante o bloqueio"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Однотонный экран во время блокировки"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kilitliyken düz ekran"
-          }
-        },
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Однотонний екран під час блокування"
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Màn hình đơn sắc khi đang khóa"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "锁定期间的纯色屏幕"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "鎖定期間的純色螢幕"
-          }
-        }
-      }
-    },
     "Choose 15 minutes up to 8 hours in the panel or the right-click menu. The screen stays on, with nothing locked.": {
       "comment": "What's New detail for Keep the screen awake: the timed keep-awake that needs no lock.",
       "localizations": {
@@ -16483,113 +15841,6 @@
         }
       }
     },
-    "Cover your screens with white or black while the keyboard is locked. Turn it on in Settings.": {
-      "comment": "What's New detail for the plain screen cover while locked.",
-      "localizations": {
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Decke deine Bildschirme während der Sperre weiß oder schwarz ab. Aktiviere es in den Einstellungen."
-          }
-        },
-        "en": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Cover your screens with white or black while the keyboard is locked. Turn it on in Settings."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Cubre tus pantallas de blanco o negro mientras el teclado está bloqueado. Actívalo en Ajustes."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Recouvrez vos écrans de blanc ou de noir pendant le verrouillage du clavier. Activez-le dans les Réglages."
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tutupi layar dengan warna putih atau hitam saat keyboard terkunci. Aktifkan di Pengaturan."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Copri gli schermi di bianco o di nero mentre la tastiera è bloccata. Attivalo nelle Impostazioni."
-          }
-        },
-        "ja": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "キーボードのロック中、画面を白または黒で覆えます。設定でオンにしてください。"
-          }
-        },
-        "ko": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "키보드가 잠긴 동안 화면을 흰색이나 검은색으로 덮을 수 있습니다. 설정에서 켜세요."
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bedek je schermen wit of zwart terwijl het toetsenbord vergrendeld is. Zet het aan in de instellingen."
-          }
-        },
-        "pl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Zakryj ekrany na biało lub na czarno, gdy klawiatura jest zablokowana. Włączysz to w Ustawieniach."
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Cubra as telas de branco ou preto enquanto o teclado está bloqueado. Ative em Ajustes."
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Закрывайте экраны белым или чёрным цветом, пока клавиатура заблокирована. Включается в настройках."
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Klavye kilitliyken ekranlarını beyaz ya da siyahla kapla. Ayarlar'dan açabilirsin."
-          }
-        },
-        "uk": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Закривайте екрани білим або чорним кольором, поки клавіатуру заблоковано. Вмикається в налаштуваннях."
-          }
-        },
-        "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Phủ màn hình bằng màu trắng hoặc đen khi bàn phím đang bị khóa. Bật trong Cài đặt."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "键盘锁定期间，可用白色或黑色盖住屏幕。在设置中开启。"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "鍵盤鎖定期間，可用白色或黑色蓋住螢幕。在設定中開啟。"
-          }
-        }
-      }
-    },
     "dirtymac is up to date :)": {
       "comment": "Result of a manual update check when no newer version exists. Ends with a smiley on purpose.",
       "localizations": {
@@ -16693,6 +15944,327 @@
           "stringUnit": {
             "state": "translated",
             "value": "dirtymac 已是最新版本 :)"
+          }
+        }
+      }
+    },
+    "Before you lock, turn the screen brightness down or off.": {
+      "comment": "Small hint in the idle panel, next to a sun symbol, suggesting to dim or switch off the display before locking.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dimme vor dem Sperren die Bildschirmhelligkeit oder schalte sie aus."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Before you lock, turn the screen brightness down or off."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Antes de bloquear, baja el brillo de la pantalla o apágalo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Avant de verrouiller, baissez la luminosité de l'écran ou éteignez-la."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sebelum mengunci, turunkan atau matikan kecerahan layar."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prima di bloccare, abbassa la luminosità dello schermo o spegnila."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ロックする前に、画面の明るさを下げるか、オフにしてください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "잠그기 전에 화면 밝기를 낮추거나 꺼 두세요."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zet voor het vergrendelen de schermhelderheid lager of uit."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Przed zablokowaniem zmniejsz jasność ekranu lub wyłącz ją."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Antes de bloquear, diminua o brilho da tela ou desligue-o."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Перед блокировкой уменьшите яркость экрана или выключите её."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kilitlemeden önce ekran parlaklığını kısabilir ya da kapatabilirsiniz."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Перед блокуванням зменште яскравість екрана або вимкніть її."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trước khi khóa, hãy giảm độ sáng màn hình hoặc tắt hẳn."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "锁定前，请调低屏幕亮度或将其关闭。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "鎖定前，請調低螢幕亮度或將其關閉。"
+          }
+        }
+      }
+    },
+    "Dim before you lock": {
+      "comment": "What's New title for 1.5.1.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vor dem Sperren dimmen"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dim before you lock"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Atenúa antes de bloquear"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Atténuez avant de verrouiller"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Redupkan sebelum mengunci"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abbassa prima di bloccare"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ロックする前に暗く"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "잠그기 전에 어둡게"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dim voor het vergrendelen"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Przyciemnij przed blokadą"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diminua o brilho antes de bloquear"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Приглушите перед блокировкой"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kilitlemeden önce kısın"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Приглушіть перед блокуванням"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Giảm sáng trước khi khóa"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "锁定前先调暗"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "鎖定前先調暗"
+          }
+        }
+      }
+    },
+    "The panel now suggests turning the screen brightness down or off first. The white and black screen from 1.5.0 is gone.": {
+      "comment": "What's New detail for 1.5.1. Says the 1.5.0 plain screen cover was removed.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das Fenster empfiehlt jetzt, zuerst die Bildschirmhelligkeit zu verringern oder auszuschalten. Der weiße und schwarze Bildschirm aus 1.5.0 entfällt."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The panel now suggests turning the screen brightness down or off first. The white and black screen from 1.5.0 is gone."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El panel ahora sugiere bajar el brillo de la pantalla o apagarlo primero. La pantalla blanca o negra de la 1.5.0 ya no está."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le panneau suggère désormais de baisser la luminosité de l'écran ou de l'éteindre d'abord. L'écran blanc ou noir de la 1.5.0 a disparu."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Panel kini menyarankan untuk menurunkan atau mematikan kecerahan layar terlebih dahulu. Layar putih dan hitam dari 1.5.0 sudah dihapus."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il pannello ora suggerisce di abbassare o spegnere prima la luminosità dello schermo. Lo schermo bianco o nero della 1.5.0 non c'è più."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "パネルが、先に画面の明るさを下げるかオフにするよう案内します。1.5.0 の白や黒の画面は廃止されました。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이제 패널이 먼저 화면 밝기를 낮추거나 끄도록 안내합니다. 1.5.0의 흰색·검은색 화면은 없어졌습니다."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Het paneel stelt nu voor om eerst de schermhelderheid lager of uit te zetten. Het witte en zwarte scherm uit 1.5.0 is verdwenen."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Panel podpowiada teraz, aby najpierw zmniejszyć jasność ekranu lub ją wyłączyć. Biały i czarny ekran z wersji 1.5.0 został usunięty."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O painel agora sugere diminuir o brilho da tela ou desligá-lo primeiro. A tela branca ou preta da 1.5.0 foi removida."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Теперь панель советует сначала уменьшить яркость экрана или выключить её. Белый и чёрный экран из версии 1.5.0 убран."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Panel artık önce ekran parlaklığını kısmayı ya da kapatmayı öneriyor. 1.5.0'daki beyaz ve siyah ekran seçeneği kaldırıldı."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Тепер панель радить спершу зменшити яскравість екрана або вимкнути її. Білий і чорний екран із версії 1.5.0 прибрано."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bảng điều khiển giờ gợi ý giảm độ sáng màn hình hoặc tắt hẳn trước. Màn hình trắng hoặc đen của bản 1.5.0 đã bị gỡ."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "面板现在会建议先调低屏幕亮度或将其关闭。1.5.0 中的白色和黑色屏幕已移除。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "面板現在會建議先調低螢幕亮度或將其關閉。1.5.0 中的白色和黑色螢幕已移除。"
           }
         }
       }

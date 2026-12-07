@@ -82,7 +82,6 @@ final class KeyboardBlocker: ObservableObject {
     private let displayWake: DisplayWakeHolding
     private let shield: PointerShielding
     private let gestures: GestureSuppressing
-    private let cover: ScreenCovering
 
     private var startedAt: TimeInterval?
     private var ticker: LockTimer?
@@ -113,8 +112,7 @@ final class KeyboardBlocker: ObservableObject {
         sounds: SoundPlaying = SystemSounds(),
         displayWake: DisplayWakeHolding = SystemDisplayWake(),
         shield: PointerShielding = ScreenShield(),
-        gestures: GestureSuppressing = GestureSuppressor(),
-        cover: ScreenCovering = ScreenCover()
+        gestures: GestureSuppressing = GestureSuppressor()
     ) {
         self.tap = tap
         self.permission = permission
@@ -124,7 +122,6 @@ final class KeyboardBlocker: ObservableObject {
         self.displayWake = displayWake
         self.shield = shield
         self.gestures = gestures
-        self.cover = cover
         refreshPermission()
     }
 
@@ -195,9 +192,6 @@ final class KeyboardBlocker: ObservableObject {
         // Three and four finger swipes cannot be stopped by any tap, so
         // their settings are turned off for the length of the lock.
         if config.suppressGestures { gestures.suppress() }
-        // A plain colour over every screen, shown last so it sits above the
-        // pointer shield. Nothing is covered when it is off.
-        if config.screenCover != .off { cover.show(config.screenCover) }
 
         startedAt = scheduler.now
         elapsed = 0
@@ -293,7 +287,6 @@ final class KeyboardBlocker: ObservableObject {
         tap.uninstall()
         displayWake.release()
         shield.hide()
-        cover.hide()
         gestures.restore()
         ticker?.cancel()
         ticker = nil

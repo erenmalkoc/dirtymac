@@ -220,6 +220,15 @@ struct MainView: View {
             AutoUnlockControl(style: .panel, mouseFrozen: lockConfiguration.effective.blockMouseAndTrackpad)
                 .padding(.top, 6)
 
+            // A suggestion, not a setting: a dark screen is up to the person, not to dirtymac.
+            Label("Before you lock, turn the screen brightness down or off.", systemImage: "sun.min")
+                .font(.caption)
+                .foregroundStyle(.secondary)
+                .multilineTextAlignment(.center)
+                .fixedSize(horizontal: false, vertical: true)
+                .padding(.top, 8)
+                .padding(.horizontal, 6)
+
             secureInputWarning
                 .padding(.top, 4)
 
