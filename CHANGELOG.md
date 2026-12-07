@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.5.1] - 2026-12-07
+
+### Added
+- **A hint to dim the screen before locking.** The panel now says "Before you lock, turn the screen brightness down or off." under the lock button, with a small sun symbol. It is only a suggestion: dirtymac does not touch the brightness. What's New shows it, in all 17 languages.
+
+### Removed
+- **The plain white or black screen while locked (added in 1.5.0).** Settings → While locked → **Screen while locked** is gone, and a lock no longer covers the screens with a color. Every lock looks the way it did before 1.5.0. A value stored by the setting is left unused.
+
 ## [1.5.0] - 2026-12-06
 
 ### Added
