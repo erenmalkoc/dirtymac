@@ -137,7 +137,7 @@ final class SystemGesturesTests: XCTestCase {
         XCTAssertEqual(
             all.count,
             GestureSetting.trackpadDomains.count * (GestureSetting.trackpadKeys.count + GestureSetting.trackpadContentKeys.count)
-                + GestureSetting.dockKeys.count + 1
+                + GestureSetting.hostKeys.count + GestureSetting.dockKeys.count + 1
         )
         for key in ["TrackpadPinch", "TrackpadRotate", "TrackpadTwoFingerDoubleTapGesture", "TrackpadThreeFingerTapGesture"] {
             XCTAssertTrue(all.contains(GestureSetting(domain: "com.apple.AppleMultitouchTrackpad", key: key, isBoolean: false)), key)
@@ -154,6 +154,34 @@ final class SystemGesturesTests: XCTestCase {
         XCTAssertEqual(Set(all.map { "\($0.domain)/\($0.key)" }).count, all.count, "no setting twice")
         XCTAssertTrue(all.filter { $0.domain == "com.apple.dock" }.allSatisfy(\.isBoolean))
         XCTAssertTrue(all.filter { $0.domain != "com.apple.dock" && $0 != swipe }.allSatisfy { !$0.isBoolean })
+    }
+
+    /// The Dock takes the swipes between Spaces from here, not from the trackpad's own domain.
+    func testTheSettingsTheDockReadsAreTurnedOffForThisMac() {
+        for key in ["threeFingerHorizSwipeGesture", "fourFingerHorizSwipeGesture"] {
+            let setting = GestureSetting(
+                domain: kCFPreferencesAnyApplication as String, key: "com.apple.trackpad." + key,
+                isBoolean: false, currentHost: true
+            )
+            XCTAssertTrue(GestureSetting.all.contains(setting), key)
+        }
+        XCTAssertTrue(GestureSetting.all.filter(\.currentHost).allSatisfy { $0.key.hasPrefix("com.apple.trackpad.") })
+    }
+
+    func testASettingForThisMacIsPutBackWhereItWasAlsoAfterACrash() throws {
+        let domain = "tech.erenium.dirtymac.tests.host-\(UUID().uuidString)"
+        let here = GestureSetting(domain: domain, key: "Swipe", isBoolean: false, currentHost: true)
+        let everywhere = GestureSetting(domain: domain, key: "Swipe", isBoolean: false)
+        let prefs = SystemGesturePreferences()
+        defer { prefs.set(nil, for: here); prefs.set(nil, for: everywhere) }
+        prefs.set(2, for: here)
+        let defaults = try TestDefaults.make(self)
+        GestureSuppressor(preferences: prefs, dock: FakeDock(), defaults: defaults, settings: [here]).suppress()
+        XCTAssertEqual(prefs.value(for: here) as? Int, 0)
+        XCTAssertNil(prefs.value(for: everywhere), "only the value of this Mac is touched")
+        GestureSuppressor(preferences: prefs, dock: FakeDock(), defaults: defaults, settings: []).restore()
+        XCTAssertEqual(prefs.value(for: here) as? Int, 2)
+        XCTAssertNil(prefs.value(for: everywhere))
     }
 
     func testTheOffValueMatchesTheKind() {

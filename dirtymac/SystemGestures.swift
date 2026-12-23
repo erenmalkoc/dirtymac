@@ -24,6 +24,8 @@ nonisolated struct GestureSetting: Equatable {
     let key: String
     /// A boolean (`true` = on) or a number (0 = off).
     let isBoolean: Bool
+    /// Kept for this Mac only ("ByHost"), as `defaults -currentHost` shows it.
+    var currentHost = false
 
     /// The value that turns the gesture off.
     var offValue: Any { isBoolean ? false : 0 }
@@ -57,6 +59,23 @@ nonisolated struct GestureSetting: Equatable {
         key: "AppleEnableSwipeNavigateWithScrolls",
         isBoolean: true
     )
+    /// The trackpad's settings once more, in the place the Dock reads them
+    /// from: it asks for the horizontal swipes here and not in the
+    /// trackpad's own domain, so without these a four-finger swipe still
+    /// went to the next Space during a lock. System Settings writes both.
+    static let hostKeys = [
+        "com.apple.trackpad.threeFingerHorizSwipeGesture",
+        "com.apple.trackpad.threeFingerVertSwipeGesture",
+        "com.apple.trackpad.fourFingerHorizSwipeGesture",
+        "com.apple.trackpad.fourFingerVertSwipeGesture",
+        "com.apple.trackpad.fourFingerPinchSwipeGesture",
+        "com.apple.trackpad.fiveFingerPinchSwipeGesture",
+        "com.apple.trackpad.twoFingerFromRightEdgeSwipeGesture",
+        "com.apple.trackpad.pinchGesture",
+        "com.apple.trackpad.rotateGesture",
+        "com.apple.trackpad.twoFingerDoubleTapGesture",
+        "com.apple.trackpad.threeFingerTapGesture",
+    ]
     static let dockKeys = [
         "showMissionControlGestureEnabled",
         "showAppExposeGestureEnabled",
@@ -65,10 +84,13 @@ nonisolated struct GestureSetting: Equatable {
     ]
 
     /// Every setting that is turned off: the trackpad's own for the built-in
-    /// and the Bluetooth trackpad, the Dock's, and swipe between pages.
+    /// and the Bluetooth trackpad, their copy for this Mac, the Dock's, and swipe between pages.
     static let all: [GestureSetting] =
         trackpadDomains.flatMap { domain in
             (trackpadKeys + trackpadContentKeys).map { GestureSetting(domain: domain, key: $0, isBoolean: false) }
+        }
+        + hostKeys.map {
+            GestureSetting(domain: kCFPreferencesAnyApplication as String, key: $0, isBoolean: false, currentHost: true)
         }
         + dockKeys.map { GestureSetting(domain: "com.apple.dock", key: $0, isBoolean: true) }
         + [swipeNavigation]
@@ -87,19 +109,23 @@ protocol DockRestarting: AnyObject {
 }
 
 final class SystemGesturePreferences: GesturePreferences {
+    private static func host(of setting: GestureSetting) -> CFString {
+        setting.currentHost ? kCFPreferencesCurrentHost : kCFPreferencesAnyHost
+    }
+
     func value(for setting: GestureSetting) -> Any? {
         CFPreferencesCopyValue(
             setting.key as CFString, setting.domain as CFString,
-            kCFPreferencesCurrentUser, kCFPreferencesAnyHost
+            kCFPreferencesCurrentUser, Self.host(of: setting)
         )
     }
 
     func set(_ value: Any?, for setting: GestureSetting) {
         CFPreferencesSetValue(
             setting.key as CFString, value as CFPropertyList?, setting.domain as CFString,
-            kCFPreferencesCurrentUser, kCFPreferencesAnyHost
+            kCFPreferencesCurrentUser, Self.host(of: setting)
         )
-        CFPreferencesSynchronize(setting.domain as CFString, kCFPreferencesCurrentUser, kCFPreferencesAnyHost)
+        CFPreferencesSynchronize(setting.domain as CFString, kCFPreferencesCurrentUser, Self.host(of: setting))
     }
 }
 
@@ -139,7 +165,7 @@ final class GestureSuppressor: GestureSuppressing {
         // A second call must not write the zeros down as the originals.
         guard !isSuppressed else { return }
         let saved: [[String: Any]] = settings.map { setting in
-            var entry: [String: Any] = ["domain": setting.domain, "key": setting.key, "boolean": setting.isBoolean]
+            var entry: [String: Any] = ["domain": setting.domain, "key": setting.key, "boolean": setting.isBoolean, "currentHost": setting.currentHost]
             if let value = preferences.value(for: setting) { entry["value"] = value }
             return entry
         }
@@ -156,7 +182,10 @@ final class GestureSuppressor: GestureSuppressing {
         guard let saved = defaults.array(forKey: Self.savedKey) as? [[String: Any]] else { return }
         for entry in saved {
             guard let domain = entry["domain"] as? String, let key = entry["key"] as? String else { continue }
-            let setting = GestureSetting(domain: domain, key: key, isBoolean: entry["boolean"] as? Bool ?? false)
+            let setting = GestureSetting(
+                domain: domain, key: key, isBoolean: entry["boolean"] as? Bool ?? false,
+                currentHost: entry["currentHost"] as? Bool ?? false
+            )
             preferences.set(entry["value"], for: setting)
         }
         defaults.removeObject(forKey: Self.savedKey)

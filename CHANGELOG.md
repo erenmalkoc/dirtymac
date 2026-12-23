@@ -24,6 +24,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The header of the panel with the icon, the name and the Ready / Locked label. The lock button already shows the state, and the menu bar shows the time while locked.
 
 ### Fixed
+- **Swiping sideways with three or four fingers no longer changes the Space during a lock.** The Dock reads those two gestures from another place than the trackpad settings dirtymac turned off. That copy is now turned off for the lock and put back after it as well.
 - **Block mouse & trackpad works in Basic mode too.** Only Advanced used it: switched on there and then back in Basic, the lock left the trackpad free without a word. The switch now shows in both modes and always counts. Whoever had it on in Basic, where it did nothing, finds it off after the update and can switch it on.
 - The menu bar item no longer leaves a wide gap beside the clock during a lock. It kept room for "Locking in 10…", over 100 points more than the clock needs in some languages. The start delay now counts down as a number there, and the panel still says the sentence.
 - An attempt to lock no longer removes dirtymac's permission entry when macOS answers "not trusted". Only the Grant Access button does, so one wrong answer cannot cost a working permission.
