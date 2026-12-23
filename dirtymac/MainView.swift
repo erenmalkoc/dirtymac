@@ -219,6 +219,8 @@ struct MainView: View {
 
             limitedPermissionWarning
 
+            stuckKeyWarning
+
             if let explanation = blocker.lastUnlockReason?.explanation(style: blocker.permissionStyle) {
                 Label(explanation, systemImage: "info.circle")
                     .font(.caption)
@@ -459,6 +461,22 @@ struct MainView: View {
                     .buttonStyle(.bordered)
                     .controlSize(.small)
             }
+            .padding(.top, 4)
+        }
+    }
+
+    /// macOS missed a key coming up during the lock, so typing acts as shortcuts.
+    @ViewBuilder
+    private var stuckKeyWarning: some View {
+        if !blocker.stuckKeys.isEmpty {
+            Label {
+                Text("macOS thinks \(ModifierKey.symbols(of: blocker.stuckKeys)) is still pressed. Press it once and let go.")
+            } icon: {
+                Image(systemName: "exclamationmark.triangle.fill")
+                    .foregroundStyle(.orange)
+            }
+            .font(.caption)
+            .fixedSize(horizontal: false, vertical: true)
             .padding(.top, 4)
         }
     }

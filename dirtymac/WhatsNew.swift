@@ -35,6 +35,11 @@ enum WhatsNew {
                 detail: "macOS 27.3 moved the permission dirtymac needs. The panel now shows the new place and tells you when the access is too limited."
             ),
             ReleaseNoteItem(
+                systemImage: "cursorarrow.slash",
+                title: "Mouse lock in both modes",
+                detail: "Block mouse & trackpad now works in Basic mode as well. Turn it on in Settings."
+            ),
+            ReleaseNoteItem(
                 systemImage: "speaker.wave.2",
                 title: "New sounds",
                 detail: "Locking, counting down and unlocking have soft sounds of their own. Turn them off in Settings."

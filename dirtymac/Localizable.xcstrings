@@ -17429,6 +17429,327 @@
           }
         }
       }
+    },
+    "macOS thinks %@ is still pressed. Press it once and let go.": {
+      "comment": "Warning in the panel after a lock. %@ is one or more key symbols, such as Fn or ⌘.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS hält %@ noch für gedrückt. Drücke die Taste einmal und lass sie los."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS thinks %@ is still pressed. Press it once and let go."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS cree que %@ sigue pulsada. Púlsala una vez y suéltala."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS pense que %@ est encore enfoncée. Appuyez dessus une fois, puis relâchez."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS mengira %@ masih ditekan. Tekan sekali, lalu lepaskan."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS crede che %@ sia ancora premuto. Premilo una volta e rilascialo."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS は %@ がまだ押されていると認識しています。一度押して離してください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS가 %@ 키를 아직 눌린 상태로 인식합니다. 한 번 눌렀다 떼세요."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS denkt dat %@ nog is ingedrukt. Druk er één keer op en laat los."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS uważa, że %@ jest nadal wciśnięty. Naciśnij go raz i puść."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O macOS acha que %@ ainda está pressionada. Pressione-a uma vez e solte."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS считает, что %@ всё ещё нажата. Нажмите её один раз и отпустите."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS, %@ tuşunu hâlâ basılı sanıyor. Tuşa bir kez basıp bırakın."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS вважає, що %@ досі натиснуто. Натисніть клавішу один раз і відпустіть."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS cho rằng %@ vẫn đang được nhấn. Hãy nhấn phím đó một lần rồi thả ra."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS 认为 %@ 仍处于按下状态。请按一下该键再松开。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS 認為 %@ 仍處於按下狀態。請按一下該鍵再放開。"
+          }
+        }
+      }
+    },
+    "Mouse lock in both modes": {
+      "comment": "What's New title.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Maussperre in beiden Modi"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mouse lock in both modes"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bloqueo del ratón en ambos modos"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Souris bloquée dans les deux modes"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kunci mouse di kedua mode"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Blocco del mouse in entrambe le modalità"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "両方のモードでマウスをロック"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "두 모드 모두에서 마우스 잠금"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Muisvergrendeling in beide modi"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Blokada myszy w obu trybach"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bloqueio do mouse nos dois modos"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Блокировка мыши в обоих режимах"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Her iki modda fare kilidi"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Блокування миші в обох режимах"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Khóa chuột ở cả hai chế độ"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "两种模式均可锁定鼠标"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "兩種模式皆可鎖定滑鼠"
+          }
+        }
+      }
+    },
+    "Block mouse & trackpad now works in Basic mode as well. Turn it on in Settings.": {
+      "comment": "What's New detail. Uses the names of the setting and the mode as they appear in Settings.",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "„Maus & Trackpad blockieren“ funktioniert jetzt auch im Modus „Einfach“. Schalte es in den Einstellungen ein."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Block mouse & trackpad now works in Basic mode as well. Turn it on in Settings."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "«Bloquear ratón y trackpad» funciona ahora también en el modo Básico. Actívalo en Ajustes."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "« Bloquer la souris et le trackpad » fonctionne désormais aussi en mode Simple. Activez-le dans Réglages."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“Blokir mouse & trackpad” kini juga berfungsi di mode Dasar. Aktifkan di Pengaturan."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“Blocca mouse e trackpad” ora funziona anche in modalità Base. Attivalo nelle Impostazioni."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "「マウス・トラックパッドをブロック」がベーシックモードでも使えるようになりました。設定でオンにできます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이제 기본 모드에서도 ‘마우스 및 트랙패드 차단’을 사용할 수 있습니다. 설정에서 켜세요."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "‘Blokkeer muis en trackpad’ werkt nu ook in de modus Basis. Zet het aan in Instellingen."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "„Blokuj mysz i gładzik” działa teraz także w trybie Podstawowy. Włącz tę opcję w Ustawieniach."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“Bloquear mouse e trackpad” agora também funciona no modo Básico. Ative nos Ajustes."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "«Блокировать мышь и трекпад» теперь работает и в базовом режиме. Включите в настройках."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“Fare ve trackpad'i engelle” artık Temel modda da çalışıyor. Ayarlar’dan açabilirsiniz."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "«Блокувати мишу та трекпад» тепер працює і в базовому режимі. Увімкніть у налаштуваннях."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“Chặn chuột và bàn di chuột” giờ cũng hoạt động ở chế độ Cơ bản. Hãy bật trong Cài đặt."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "“屏蔽鼠标和触控板”现在也可在基础模式下使用。可在设置中开启。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "「封鎖滑鼠與觸控板」現在也可在基本模式中使用。可在設定中開啟。"
+          }
+        }
+      }
     }
   },
   "version": "1.0"

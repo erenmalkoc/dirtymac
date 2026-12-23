@@ -7,7 +7,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-## [1.5.3] - Unreleased
+## [1.5.3] - 2026-12-23
 
 ### Added
 - **Support for the permission split in macOS 27.3.** Apple moved apps like dirtymac from Accessibility to **System & App Protection Override** in System Settings. On 27.3 and later the setup window, the panel and the unlock message name the new list and the option to pick, with the names System Settings uses in each of the 17 languages. macOS 14 to 27.2 keep every text and step they had.
@@ -24,6 +24,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The header of the panel with the icon, the name and the Ready / Locked label. The lock button already shows the state, and the menu bar shows the time while locked.
 
 ### Fixed
+- **A modifier key that stays "pressed" after a lock.** When many keys are pressed at once, macOS can miss Fn coming up, and typing then acts as shortcuts. One second after a lock dirtymac now looks for Fn, ⌘, ⌥, ⌃ and ⇧ that were down when it ended and never came up, and tells macOS they are released. If that does not clear it, the panel asks for one press of the key.
 - **Swiping sideways with three or four fingers no longer changes the Space during a lock.** The Dock reads those two gestures from another place than the trackpad settings dirtymac turned off. That copy is now turned off for the lock and put back after it as well.
 - **Block mouse & trackpad works in Basic mode too.** Only Advanced used it: switched on there and then back in Basic, the lock left the trackpad free without a word. The switch now shows in both modes and always counts. Whoever had it on in Basic, where it did nothing, finds it off after the update and can switch it on.
 - The menu bar item no longer leaves a wide gap beside the clock during a lock. It kept room for "Locking in 10…", over 100 points more than the clock needs in some languages. The start delay now counts down as a number there, and the panel still says the sentence.

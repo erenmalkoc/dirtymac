@@ -178,6 +178,20 @@ final class FakeGestures: GestureSuppressing {
     }
 }
 
+/// Modifier keys the test holds down. `obeys` is whether macOS believes a release.
+final class FakeModifierKeys: ModifierKeyReading {
+    var down: Set<ModifierKey> = []
+    var obeys = true
+    private(set) var released: [ModifierKey] = []
+
+    func pressed() -> Set<ModifierKey> { down }
+
+    func release(_ key: ModifierKey) {
+        released.append(key)
+        if obeys { down.remove(key) }
+    }
+}
+
 /// A blocker wired to fakes.
 final class BlockerRig {
     let tap = FakeEventTap()
@@ -188,6 +202,7 @@ final class BlockerRig {
     let displayWake = FakeDisplayWake()
     let shield = FakeShield()
     let gestures = FakeGestures()
+    let modifierKeys = FakeModifierKeys()
     lazy var blocker = KeyboardBlocker(
         tap: tap,
         permission: permission,
@@ -196,6 +211,7 @@ final class BlockerRig {
         sounds: sounds,
         displayWake: displayWake,
         shield: shield,
-        gestures: gestures
+        gestures: gestures,
+        modifierKeys: modifierKeys
     )
 }

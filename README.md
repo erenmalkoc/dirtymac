@@ -61,6 +61,8 @@ Grab the latest signed & notarized DMG from [Releases](https://github.com/erenma
 
 **"… is using secure input, so macOS won't let dirtymac block keys"** — while a password field is focused or Terminal's Secure Keyboard Entry is on, macOS delivers keystrokes past every event tap; no app can block them. Switch away from that app or quit it; locking and unlocking the screen also clears it. Full lockdown won't start while this is on, because hold-Esc could not get through either.
 
+**Letters act as shortcuts after a lock** — macOS missed a modifier key coming up, most likely Fn (🌐), and takes it for still pressed. Press that key once and let go. From 1.5.3 on dirtymac looks for this after every lock, tries to clear it and otherwise names the key in the panel.
+
 **`Refusing to load cask … from untrusted tap`** — Homebrew 6.0's trust check, not a problem with the app. Run `brew trust erenmalkoc/tap` and install again.
 
 **`brew upgrade` says the latest version is already installed, although a newer release is out** — Homebrew looks for new versions in a third-party tap once a day at most, unless the command names the tap. The full name makes it check again (if the last check is more than five minutes old) and then upgrade:

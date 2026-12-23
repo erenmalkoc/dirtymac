@@ -72,6 +72,11 @@ final class KeyboardBlocker: ObservableObject {
     /// otherwise. Nothing is blocked yet during this wait.
     @Published private(set) var lockCountdown: Int?
 
+    /// Modifier keys macOS still takes for pressed after a lock, although
+    /// the app has already reported them released. The panel asks for one
+    /// press of the key, which clears it.
+    @Published private(set) var stuckKeys: Set<ModifierKey> = []
+
     /// How long Esc has to be held to force an unlock.
     static let escHoldDuration: TimeInterval = 3.0
     /// Once the hold is complete the lock waits for Esc to come up, at
@@ -88,7 +93,12 @@ final class KeyboardBlocker: ObservableObject {
     private let displayWake: DisplayWakeHolding
     private let shield: PointerShielding
     private let gestures: GestureSuppressing
+    private let modifierKeys: ModifierKeyReading
 
+    /// Follows the keys that were down when the lock ended.
+    private var stuckKeyTimer: LockTimer?
+    /// Time to let go of a key that really is held.
+    static let stuckKeyInterval: TimeInterval = 1
     private var startedAt: TimeInterval?
     private var ticker: LockTimer?
     private var autoUnlockTimer: LockTimer?
@@ -119,6 +129,7 @@ final class KeyboardBlocker: ObservableObject {
         displayWake: DisplayWakeHolding = SystemDisplayWake(),
         shield: PointerShielding = ScreenShield(),
         gestures: GestureSuppressing = GestureSuppressor(),
+        modifierKeys: ModifierKeyReading = SystemModifierKeys(),
         openSettings: @escaping () -> Void = KeyboardBlocker.openPrivacySettings
     ) {
         self.tap = tap
@@ -129,6 +140,7 @@ final class KeyboardBlocker: ObservableObject {
         self.displayWake = displayWake
         self.shield = shield
         self.gestures = gestures
+        self.modifierKeys = modifierKeys
         self.openSettings = openSettings
         refreshPermission()
     }
@@ -221,6 +233,7 @@ final class KeyboardBlocker: ObservableObject {
         // their settings are turned off for the length of the lock.
         if config.suppressGestures { gestures.suppress() }
 
+        endStuckKeyWatch()
         startedAt = scheduler.now
         elapsed = 0
         autoUnlockTotal = config.autoUnlockSeconds
@@ -336,6 +349,40 @@ final class KeyboardBlocker: ObservableObject {
         lastUnlockReason = reason
         isActive = false
         if let cue = SoundSchedule.cue(for: reason) { sounds.play(cue) }
+        if reason != .quit { watchForStuckKeys() }
+    }
+
+    // MARK: Stuck keys
+
+    /// Only keys that were down as the lock ended and never came up since
+    /// count, so nothing pressed afterwards is touched. After a second
+    /// macOS is told once that they are up, and what is still down a
+    /// second later is shown until it clears.
+    private func watchForStuckKeys() {
+        endStuckKeyWatch()
+        var suspects = modifierKeys.pressed()
+        guard !suspects.isEmpty else { return }
+        var released = false
+        stuckKeyTimer = scheduler.schedule(after: Self.stuckKeyInterval, repeats: true) { [weak self] in
+            guard let self else { return }
+            suspects.formIntersection(self.modifierKeys.pressed())
+            guard !suspects.isEmpty else {
+                self.endStuckKeyWatch()
+                return
+            }
+            if released {
+                if self.stuckKeys != suspects { self.stuckKeys = suspects }
+            } else {
+                released = true
+                suspects.forEach(self.modifierKeys.release)
+            }
+        }
+    }
+
+    private func endStuckKeyWatch() {
+        stuckKeyTimer?.cancel()
+        stuckKeyTimer = nil
+        if !stuckKeys.isEmpty { stuckKeys = [] }
     }
 
     private func tick() {
