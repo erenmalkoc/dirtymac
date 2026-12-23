@@ -136,7 +136,9 @@ final class KeyboardBlocker: ObservableObject {
     // MARK: Permission
 
     func refreshPermission() {
-        hasPermission = permission.isTrusted
+        // Read every second while the panel is open: publish changes only.
+        let trusted = permission.isTrusted
+        if trusted != hasPermission { hasPermission = trusted }
         let limited = hasPermission && permission.isLimited
         if limited != hasLimitedPermission { hasLimitedPermission = limited }
     }

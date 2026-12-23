@@ -139,4 +139,28 @@ final class PermissionStyleTests: XCTestCase {
             XCTAssertLessThanOrEqual(height(.protectionOverride), height(.accessibility) + 16, language)
         }
     }
+
+    /// Given and taken back in System Settings while the panel stays open.
+    func testAnOpenPanelFollowsThePermission() throws {
+        let permission = FakePermission()
+        permission.trusted = false
+        let blocker = blocker(permission)
+        let view = ViewHost.host(
+            MainView(showingSettings: .constant(false))
+                .environmentObject(blocker)
+                .environmentObject(UpdateChecker(defaults: try TestDefaults.make(self), currentVersion: "1.5.3"))
+        )
+        XCTAssertFalse(blocker.hasPermission)
+        for granted in [true, false] {
+            // Past the one-time check when the panel appears.
+            RunLoop.main.run(until: Date().addingTimeInterval(0.2))
+            permission.trusted = granted
+            let deadline = Date().addingTimeInterval(3)
+            while blocker.hasPermission != granted, Date() < deadline {
+                RunLoop.main.run(until: Date().addingTimeInterval(0.05))
+            }
+            XCTAssertEqual(blocker.hasPermission, granted)
+        }
+        withExtendedLifetime(view) {}
+    }
 }

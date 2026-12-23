@@ -364,6 +364,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             NSApp.activate(ignoringOtherApps: true)
             return
         }
+        // Back from System Settings: show the answer, not the old request.
+        // With the permission in place the check waits until the panel is up.
+        if !blocker.hasPermission || blocker.hasLimitedPermission { blocker.refreshPermission() }
         popover.show(relativeTo: StatusItemAnchor.rect(for: button), of: button, preferredEdge: .minY)
         NSApp.activate(ignoringOtherApps: true)
     }

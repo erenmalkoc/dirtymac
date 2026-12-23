@@ -37,8 +37,10 @@ struct MainView: View {
     private var lockConfiguration: LockConfiguration { configurationOverride ?? .current }
 
     // Secure input comes and goes with other apps, so re-check it every
-    // second while the panel is open. During a lock the blocker does.
-    private let secureInputPoll = Timer.publish(every: 1, on: .main, in: .common).autoconnect()
+    // second while the panel is open. The permission is given or taken in
+    // System Settings, so it is re-read along with it and the panel follows
+    // without being reopened. During a lock the blocker checks both.
+    private let statusPoll = Timer.publish(every: 1, on: .main, in: .common).autoconnect()
 
     var body: some View {
         VStack(spacing: 0) {
@@ -95,8 +97,11 @@ struct MainView: View {
             escCheck.reset()
         }
         .onDisappear { escCheck.stop() }
-        .onReceive(secureInputPoll) { _ in
-            if !blocker.isActive { blocker.refreshSecureInput() }
+        .onReceive(statusPoll) { _ in
+            if !blocker.isActive {
+                blocker.refreshPermission()
+                blocker.refreshSecureInput()
+            }
         }
     }
 

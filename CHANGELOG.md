@@ -12,6 +12,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 - **Support for the permission split in macOS 27.3.** Apple moved apps like dirtymac from Accessibility to **System & App Protection Override** in System Settings. On 27.3 and later the setup window, the panel and the unlock message name the new list and the option to pick, with the names System Settings uses in each of the 17 languages. macOS 14 to 27.2 keep every text and step they had.
 - **A warning when the access is too limited.** "Choose Apps" in macOS 27.3 still reports dirtymac as trusted, although it may not be able to block all input. The panel now says so and **Grant Access** replaces the entry. The lock still starts.
+- **The panel notices the permission by itself.** It checks right before it opens and every second while it is open, so coming back from System Settings shows the lock button without reopening anything, and a permission that was taken away shows as well.
 - The panel says during every lock that pressing the power button ends it. No app can block that button.
 
 ### Changed
