@@ -52,6 +52,11 @@ final class KeyboardBlocker: ObservableObject {
     @Published private(set) var isActive: Bool = false
     @Published private(set) var elapsed: TimeInterval = 0
     @Published private(set) var hasPermission: Bool = false
+    /// macOS 27.3 and later: allowed for chosen apps only, so a lock may
+    /// let some input through. The panel warns, the lock still starts.
+    @Published private(set) var hasLimitedPermission: Bool = false
+    /// Which System Settings list the texts have to name.
+    var permissionStyle: PermissionStyle { permission.style }
     /// Configured auto-unlock duration for the active session (0 = none).
     @Published private(set) var autoUnlockTotal: Int = 0
     /// Why the most recent lock ended; nil while locked and before the
@@ -76,6 +81,7 @@ final class KeyboardBlocker: ObservableObject {
 
     private let tap: EventTapping
     private let permission: AccessibilityPermission
+    private let openSettings: () -> Void
     private let scheduler: LockScheduling
     private let secureInputDetector: SecureInputDetecting
     private let sounds: SoundPlaying
@@ -112,7 +118,8 @@ final class KeyboardBlocker: ObservableObject {
         sounds: SoundPlaying = SystemSounds(),
         displayWake: DisplayWakeHolding = SystemDisplayWake(),
         shield: PointerShielding = ScreenShield(),
-        gestures: GestureSuppressing = GestureSuppressor()
+        gestures: GestureSuppressing = GestureSuppressor(),
+        openSettings: @escaping () -> Void = KeyboardBlocker.openPrivacySettings
     ) {
         self.tap = tap
         self.permission = permission
@@ -122,6 +129,7 @@ final class KeyboardBlocker: ObservableObject {
         self.displayWake = displayWake
         self.shield = shield
         self.gestures = gestures
+        self.openSettings = openSettings
         refreshPermission()
     }
 
@@ -129,14 +137,26 @@ final class KeyboardBlocker: ObservableObject {
 
     func refreshPermission() {
         hasPermission = permission.isTrusted
+        let limited = hasPermission && permission.isLimited
+        if limited != hasLimitedPermission { hasLimitedPermission = limited }
     }
 
+    /// Behind the Grant Access button, and only there: it may remove the
+    /// app's entry, which a mere attempt to lock must never do.
     func requestPermission() {
         // Untrusted while System Settings may still show dirtymac switched
         // on (an entry left by another build): clear it first, or macOS
-        // shows no prompt and the switch does nothing.
-        if !permission.isTrusted { permission.resetEntry() }
-        hasPermission = permission.requestAccess()
+        // shows no prompt and the switch does nothing. An entry for chosen
+        // apps has to go as well before the wider one can be given.
+        refreshPermission()
+        if !hasPermission || hasLimitedPermission { permission.resetEntry() }
+        _ = permission.requestAccess()
+        refreshPermission()
+        // macOS 27.3 may show no prompt at all; never leave the click
+        // without an answer.
+        if permission.style == .protectionOverride, !hasPermission || hasLimitedPermission {
+            openSettings()
+        }
     }
 
     /// Re-reads Secure Event Input. The panel calls this every second
@@ -148,6 +168,12 @@ final class KeyboardBlocker: ObservableObject {
     }
 
     func openAccessibilitySettings() {
+        openSettings()
+    }
+
+    /// The anchor kept its name in macOS 27.3 and belongs to System & App
+    /// Protection Override there.
+    static func openPrivacySettings() {
         let url = URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_Accessibility")!
         NSWorkspace.shared.open(url)
     }
@@ -225,7 +251,9 @@ final class KeyboardBlocker: ObservableObject {
     private func preflight(_ config: LockConfiguration, escVerified: Bool) -> Bool {
         refreshPermission()
         guard hasPermission else {
-            requestPermission()
+            // Asks only. One wrong "no" right after login must not cost the
+            // user a working entry, see requestPermission().
+            hasPermission = permission.requestAccess()
             return false
         }
         refreshSecureInput()

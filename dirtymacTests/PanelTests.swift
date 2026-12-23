@@ -40,7 +40,7 @@ final class PanelTests: XCTestCase {
     func testOnlyLocksTheSystemEndedAreExplained() {
         let byUser: [UnlockReason] = [.clicked, .escHeld, .autoUnlock, .quit]
         let bySystem: [UnlockReason] = [.systemSleep, .screenLocked, .userSwitched, .systemSettings, .permissionRevoked]
-        for reason in byUser { XCTAssertNil(reason.explanation, "\(reason)") }
-        for reason in bySystem { XCTAssertNotNil(reason.explanation, "\(reason)") }
+        for reason in byUser { XCTAssertNil(reason.explanation(style: .accessibility), "\(reason)") }
+        for reason in bySystem { XCTAssertNotNil(reason.explanation(style: .accessibility), "\(reason)") }
     }
 }

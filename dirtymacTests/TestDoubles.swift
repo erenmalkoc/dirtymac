@@ -35,10 +35,13 @@ final class FakeEventTap: EventTapping {
 
 final class FakePermission: AccessibilityPermission {
     var trusted = true
+    var limited = false
+    var style: PermissionStyle = .accessibility
     private(set) var requests = 0
     private(set) var resets = 0
 
     var isTrusted: Bool { trusted }
+    var isLimited: Bool { limited }
 
     func requestAccess() -> Bool {
         requests += 1

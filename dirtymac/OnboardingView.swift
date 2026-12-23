@@ -12,11 +12,16 @@ struct OnboardingView: View {
     /// "hasOnboarded" flag and closes the window.
     var onFinish: () -> Void
 
-    @State private var step: Step = .welcome
+    @State private var step: Step
     /// Offered on by default — a cleaning tool is only handy if it's
     /// already running when the crumbs land. Applied on Done only; when
     /// the screen is reopened from Settings it shows the real state.
     @State private var launchAtLogin = LaunchAtLogin.wasOffered ? LaunchAtLogin.isEnabled : true
+
+    init(step: Step = .welcome, onFinish: @escaping () -> Void) {
+        _step = State(initialValue: step)
+        self.onFinish = onFinish
+    }
 
     enum Step: Int, CaseIterable {
         case welcome, permission, ready
@@ -90,10 +95,10 @@ struct OnboardingView: View {
                 .foregroundStyle(.tint)
 
             VStack(spacing: 8) {
-                Text("Grant Accessibility Access")
+                Text(blocker.permissionStyle.grantTitle)
                     .font(.title2).fontWeight(.semibold)
 
-                Text("dirtymac needs Accessibility access to intercept keyboard events while you clean. Nothing is recorded, logged, or sent anywhere.")
+                Text(blocker.permissionStyle.reason)
                     .font(.body)
                     .foregroundStyle(.secondary)
                     .multilineTextAlignment(.center)
@@ -112,7 +117,7 @@ struct OnboardingView: View {
             }
             .padding(.top, 2)
 
-            Text("Already switched on in System Settings? Grant Access removes the old entry so you can switch it on again.")
+            Text(blocker.permissionStyle.hint)
                 .font(.caption)
                 .foregroundStyle(.secondary)
                 .multilineTextAlignment(.center)
@@ -122,23 +127,24 @@ struct OnboardingView: View {
         .frame(maxWidth: .infinity)
     }
 
+    /// Access to chosen apps only does not tick the box.
+    private var fullyGranted: Bool { blocker.hasPermission && !blocker.hasLimitedPermission }
+
     private var statusRow: some View {
         HStack(spacing: 8) {
-            Image(systemName: blocker.hasPermission ? "checkmark.circle.fill" : "circle.dashed")
-                .foregroundStyle(blocker.hasPermission ? .green : .secondary)
+            Image(systemName: fullyGranted ? "checkmark.circle.fill" : "circle.dashed")
+                .foregroundStyle(fullyGranted ? .green : .secondary)
                 .contentTransition(reduceMotion ? .identity : .symbolEffect(.replace))
 
-            Text(blocker.hasPermission
-                 ? "Accessibility access granted"
-                 : "Accessibility access not granted yet")
+            Text(blocker.permissionStyle.status(granted: fullyGranted))
                 .font(.callout)
-                .foregroundStyle(blocker.hasPermission ? .primary : .secondary)
+                .foregroundStyle(fullyGranted ? .primary : .secondary)
         }
         .padding(.horizontal, 14)
         .padding(.vertical, 9)
         .background(.regularMaterial, in: .capsule)
         .overlay(Capsule().strokeBorder(.separator.opacity(0.4), lineWidth: 0.5))
-        .animation(MotionPolicy.animation(.easeInOut(duration: 0.25), reduceMotion: reduceMotion), value: blocker.hasPermission)
+        .animation(MotionPolicy.animation(.easeInOut(duration: 0.25), reduceMotion: reduceMotion), value: fullyGranted)
     }
 
     private var readyStep: some View {
@@ -222,7 +228,7 @@ struct OnboardingView: View {
     private var primaryTitle: LocalizedStringKey {
         switch step {
         case .welcome:    "Get Started"
-        case .permission: blocker.hasPermission ? "Continue" : "Skip for Now"
+        case .permission: fullyGranted ? "Continue" : "Skip for Now"
         case .ready:      "Done"
         }
     }

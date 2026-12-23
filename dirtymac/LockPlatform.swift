@@ -256,8 +256,38 @@ struct OwnWindowHitTest: OwnWindowHitTesting {
 
 // MARK: - Accessibility permission
 
+/// Where System Settings keeps the permission dirtymac needs. macOS 27.3
+/// moved every app that is not an assistive technology out of the
+/// Accessibility list, and what is left under that name takes no app like
+/// this one, so the panel has to name another place there.
+enum PermissionStyle {
+    /// Privacy & Security → Accessibility, with one switch per app.
+    case accessibility
+    /// Privacy & Security → System & App Protection Override (macOS 27.3
+    /// and later), where an app gets either chosen apps or the whole Mac.
+    case protectionOverride
+
+    static func style(for version: OperatingSystemVersion) -> PermissionStyle {
+        (version.majorVersion, version.minorVersion) >= (27, 3) ? .protectionOverride : .accessibility
+    }
+
+    static let current = style(for: ProcessInfo.processInfo.operatingSystemVersion)
+
+    /// The TCC services an entry of this app can be recorded under.
+    var services: [String] {
+        switch self {
+        case .accessibility: return ["Accessibility"]
+        case .protectionOverride: return ["Accessibility", "AccessibilityPerTarget"]
+        }
+    }
+}
+
 protocol AccessibilityPermission {
+    var style: PermissionStyle { get }
     var isTrusted: Bool { get }
+    /// Trusted, but only for chosen apps, which is not enough to block
+    /// input everywhere. Always false before macOS 27.3.
+    var isLimited: Bool { get }
     /// Shows the system prompt when the app isn't trusted yet; returns
     /// the current state.
     func requestAccess() -> Bool
@@ -266,7 +296,34 @@ protocol AccessibilityPermission {
 }
 
 struct SystemAccessibility: AccessibilityPermission {
+    var style: PermissionStyle = .current
+
     var isTrusted: Bool { AXIsProcessTrusted() }
+
+    /// With "Choose Apps" macOS 27.3 still answers that the app is trusted.
+    /// The right to post events tells the two apart, but its answer can be
+    /// the one from before the grant, so a "no" is only believed once a tap
+    /// at the HID level is refused as well.
+    var isLimited: Bool {
+        guard style == .protectionOverride, isTrusted else { return false }
+        return !CGPreflightPostEventAccess() && !Self.canTapHID()
+    }
+
+    /// Whether macOS hands out an active tap at the HID level. The probe is
+    /// switched off and torn down at once, and passes everything through.
+    private static func canTapHID() -> Bool {
+        guard let port = CGEvent.tapCreate(
+            tap: .cghidEventTap,
+            place: .tailAppendEventTap,
+            options: .defaultTap,
+            eventsOfInterest: CGEventMask(1) << CGEventType.otherMouseUp.rawValue,
+            callback: { _, _, event, _ in Unmanaged.passUnretained(event) },
+            userInfo: nil
+        ) else { return false }
+        CGEvent.tapEnable(tap: port, enable: false)
+        CFMachPortInvalidate(port)
+        return true
+    }
 
     func requestAccess() -> Bool {
         let key = kAXTrustedCheckOptionPrompt.takeUnretainedValue() as String
@@ -281,9 +338,13 @@ struct SystemAccessibility: AccessibilityPermission {
     /// opens and the panel explains the manual way.
     func resetEntry() {
         guard let bundleID = Bundle.main.bundleIdentifier else { return }
+        style.services.forEach { Self.reset(service: $0, bundleID: bundleID) }
+    }
+
+    private static func reset(service: String, bundleID: String) {
         let tccutil = Process()
         tccutil.executableURL = URL(fileURLWithPath: "/usr/bin/tccutil")
-        tccutil.arguments = ["reset", "Accessibility", bundleID]
+        tccutil.arguments = ["reset", service, bundleID]
         tccutil.standardOutput = FileHandle.nullDevice
         tccutil.standardError = FileHandle.nullDevice
         do {

@@ -203,6 +203,13 @@ struct MainView: View {
             } else {
                 escHoldHint
             }
+            // No app can catch this button, so nobody should find out
+            // halfway through wiping the keys.
+            Text("Pressing the power button ends the lock.")
+                .font(.caption)
+                .foregroundStyle(.secondary)
+                .multilineTextAlignment(.center)
+                .fixedSize(horizontal: false, vertical: true)
         }
     }
 
@@ -233,7 +240,9 @@ struct MainView: View {
             secureInputWarning
                 .padding(.top, 4)
 
-            if let explanation = blocker.lastUnlockReason?.explanation {
+            limitedPermissionWarning
+
+            if let explanation = blocker.lastUnlockReason?.explanation(style: blocker.permissionStyle) {
                 Label(explanation, systemImage: "info.circle")
                     .font(.caption)
                     .foregroundStyle(.secondary)
@@ -451,6 +460,32 @@ struct MainView: View {
         }
     }
 
+    /// macOS 27.3 and later, when "Choose Apps" was picked in System Settings.
+    @ViewBuilder
+    private var limitedPermissionWarning: some View {
+        if blocker.hasLimitedPermission {
+            VStack(spacing: 8) {
+                Label {
+                    VStack(alignment: .leading, spacing: 3) {
+                        Text("macOS gave dirtymac limited access, so some input may get through during a lock.")
+                        Text(PermissionStyle.protectionOverride.hint)
+                            .foregroundStyle(.secondary)
+                    }
+                } icon: {
+                    Image(systemName: "exclamationmark.triangle.fill")
+                        .foregroundStyle(.orange)
+                }
+                .font(.caption)
+                .fixedSize(horizontal: false, vertical: true)
+
+                Button("Grant Access") { blocker.requestPermission() }
+                    .buttonStyle(.bordered)
+                    .controlSize(.small)
+            }
+            .padding(.top, 4)
+        }
+    }
+
     private var idleCaption: LocalizedStringKey {
         lockConfiguration.blockMouseAndTrackpad
             ? "Mouse and trackpad will be frozen too."
@@ -528,7 +563,7 @@ struct MainView: View {
                 .foregroundStyle(.secondary)
 
             VStack(spacing: 4) {
-                Text("Accessibility Access Required")
+                Text(blocker.permissionStyle.requiredTitle)
                     .font(.headline)
 
                 Text("dirtymac needs permission to intercept keyboard events while you clean.")
@@ -551,7 +586,7 @@ struct MainView: View {
             }
             .padding(.top, 2)
 
-            Text("Already switched on in System Settings? Grant Access removes the old entry so you can switch it on again.")
+            Text(blocker.permissionStyle.hint)
                 .font(.caption)
                 .foregroundStyle(.secondary)
                 .multilineTextAlignment(.center)
@@ -603,7 +638,7 @@ struct MainView: View {
 extension UnlockReason {
     /// Locks the system ended, rather than the user, are explained in
     /// the panel until the next lock.
-    var explanation: LocalizedStringKey? {
+    func explanation(style: PermissionStyle) -> LocalizedStringKey? {
         switch self {
         case .systemSleep:
             return "The keyboard unlocked when your Mac went to sleep."
@@ -612,11 +647,49 @@ extension UnlockReason {
         case .systemSettings:
             return "The keyboard unlocked because System Settings opened."
         case .permissionRevoked:
-            return "The keyboard unlocked because Accessibility access was turned off."
+            return style.revokedExplanation
         case .secureInput:
             return "The keyboard unlocked because another app turned on secure input."
         case .clicked, .escHeld, .autoUnlock, .quit:
             return nil
         }
+    }
+}
+
+/// The texts that name the permission, for the System Settings the Mac has.
+extension PermissionStyle {
+    var requiredTitle: LocalizedStringKey {
+        self == .accessibility ? "Accessibility Access Required" : "Permission Required"
+    }
+
+    var grantTitle: LocalizedStringKey {
+        self == .accessibility ? "Grant Accessibility Access" : "Grant Access"
+    }
+
+    var reason: LocalizedStringKey {
+        self == .accessibility
+            ? "dirtymac needs Accessibility access to intercept keyboard events while you clean. Nothing is recorded, logged, or sent anywhere."
+            : "dirtymac needs permission to intercept keyboard events while you clean. Nothing is recorded, logged, or sent anywhere."
+    }
+
+    var hint: LocalizedStringKey {
+        self == .accessibility
+            ? "Already switched on in System Settings? Grant Access removes the old entry so you can switch it on again."
+            : "In System Settings, add dirtymac under System & App Protection Override and choose Override System Protections."
+    }
+
+    func status(granted: Bool) -> LocalizedStringKey {
+        switch (self, granted) {
+        case (.accessibility, true): return "Accessibility access granted"
+        case (.accessibility, false): return "Accessibility access not granted yet"
+        case (.protectionOverride, true): return "Permission granted"
+        case (.protectionOverride, false): return "Permission not granted yet"
+        }
+    }
+
+    var revokedExplanation: LocalizedStringKey {
+        self == .accessibility
+            ? "The keyboard unlocked because Accessibility access was turned off."
+            : "The keyboard unlocked because the permission was turned off."
     }
 }

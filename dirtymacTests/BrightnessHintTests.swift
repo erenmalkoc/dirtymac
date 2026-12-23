@@ -51,8 +51,8 @@ final class BrightnessHintTests: XCTestCase {
 
     func testWhatsNewTellsAboutTheHintAndKeepsTheKeepAwakeNote() {
         let notes = WhatsNew.catalog
-        XCTAssertEqual(notes.first?.version, "1.5.1")
-        XCTAssertEqual(notes.first?.items.first?.systemImage, "sun.min")
+        let hintNote = notes.first { $0.version == "1.5.1" }
+        XCTAssertEqual(hintNote?.items.first?.systemImage, "sun.min")
         let older = notes.first { $0.version == "1.5.0" }
         XCTAssertEqual(older?.items.count, 1, "1.5.0 keeps only what is still there")
         XCTAssertEqual(older?.items.first?.systemImage, "sun.max")

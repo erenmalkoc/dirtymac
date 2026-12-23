@@ -16268,6 +16268,1066 @@
           }
         }
       }
+    },
+    "Permission Required": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Berechtigung erforderlich"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Permission Required"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Se requiere permiso"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Autorisation requise"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Izin Diperlukan"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Autorizzazione richiesta"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "権限が必要です"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "권한 필요"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toestemming vereist"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Wymagane uprawnienie"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Permissão necessária"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Требуется разрешение"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İzin Gerekli"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Потрібен дозвіл"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cần cấp quyền"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "需要权限"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "需要權限"
+          }
+        }
+      }
+    },
+    "Permission granted": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Berechtigung erteilt"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Permission granted"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Permiso concedido"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Autorisation accordée"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Izin diberikan"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Autorizzazione concessa"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "権限が許可されました"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "권한이 허용됨"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toestemming verleend"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uprawnienie przyznane"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Permissão concedida"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Разрешение предоставлено"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İzin verildi"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Дозвіл надано"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đã cấp quyền"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已授予权限"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已授予權限"
+          }
+        }
+      }
+    },
+    "Permission not granted yet": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Berechtigung noch nicht erteilt"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Permission not granted yet"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Permiso aún no concedido"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Autorisation pas encore accordée"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Izin belum diberikan"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Autorizzazione non ancora concessa"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "権限はまだ許可されていません"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "권한이 아직 허용되지 않음"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toestemming nog niet verleend"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Uprawnienie nie zostało jeszcze przyznane"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Permissão ainda não concedida"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Разрешение ещё не предоставлено"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İzin henüz verilmedi"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Дозвіл ще не надано"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chưa cấp quyền"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "尚未授予权限"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "尚未授予權限"
+          }
+        }
+      }
+    },
+    "dirtymac needs permission to intercept keyboard events while you clean. Nothing is recorded, logged, or sent anywhere.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "dirtymac benötigt eine Berechtigung, um Tastaturereignisse während der Reinigung abzufangen. Nichts wird aufgezeichnet, protokolliert oder gesendet."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "dirtymac needs permission to intercept keyboard events while you clean. Nothing is recorded, logged, or sent anywhere."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "dirtymac necesita permiso para interceptar eventos del teclado mientras limpias. No se graba, registra ni envía nada."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "dirtymac a besoin d’une autorisation pour intercepter les événements clavier pendant le nettoyage. Rien n’est enregistré, journalisé ni envoyé."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "dirtymac memerlukan izin untuk mencegat peristiwa keyboard saat Anda membersihkan. Tidak ada yang direkam, dicatat, atau dikirim ke mana pun."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "dirtymac richiede un’autorizzazione per intercettare gli eventi della tastiera durante la pulizia. Niente viene registrato, salvato o inviato."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "dirtymac は掃除中にキーボード入力を遮断するために権限が必要です。記録・保存・送信は一切行いません。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "dirtymac이 청소하는 동안 키보드 입력을 차단하려면 권한이 필요합니다. 어떤 것도 기록·저장·전송하지 않습니다."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "dirtymac heeft toestemming nodig om toetsenbordgebeurtenissen te onderscheppen terwijl je schoonmaakt. Er wordt niets opgenomen, vastgelegd of ergens naartoe gestuurd."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "dirtymac potrzebuje uprawnienia, aby przechwytywać zdarzenia klawiatury podczas czyszczenia. Nic nie jest nagrywane, zapisywane ani nigdzie wysyłane."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O dirtymac precisa de permissão para interceptar eventos do teclado enquanto você limpa. Nada é gravado, registrado ou enviado."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "dirtymac нужно разрешение, чтобы перехватывать события клавиатуры во время очистки. Ничего не записывается, не логируется и не отправляется."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "dirtymac, sen temizlerken klavye olaylarını engellemek için izne ihtiyaç duyar. Hiçbir şey kaydedilmez, loglanmaz veya gönderilmez."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "dirtymac потрібен дозвіл, щоб перехоплювати події клавіатури під час чищення. Нічого не записується, не журналюється й нікуди не надсилається."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "dirtymac cần được cấp quyền để chặn các sự kiện bàn phím trong lúc bạn vệ sinh. Không có gì bị ghi lại, lưu nhật ký hay gửi đi đâu cả."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "dirtymac 需要权限以在清洁时拦截键盘事件。不会记录、保存或发送任何内容。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "dirtymac 需要權限以在清潔時攔截鍵盤事件。不會記錄、儲存或傳送任何內容。"
+          }
+        }
+      }
+    },
+    "In System Settings, add dirtymac under System & App Protection Override and choose Override System Protections.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Füge dirtymac in den Systemeinstellungen unter „Umgehen von Schutzfunktionen für System und Apps“ hinzu und wähle „Schutzfunktionen des Systems umgehen“."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In System Settings, add dirtymac under System & App Protection Override and choose Override System Protections."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En Ajustes del Sistema, añade dirtymac en «Anulación de las protecciones del sistema y las apps» y elige «Anular protecciones del sistema»."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dans Réglages Système, ajoutez dirtymac sous « Ignorer les protections du système et des apps » et choisissez « Ignorer les protections système »."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Di Pengaturan Sistem, tambahkan dirtymac di “Pengabaian Perlindungan Sistem & App” dan pilih “Abaikan Perlindungan Sistem”."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "In Impostazioni di Sistema, aggiungi dirtymac in “Ignora protezioni di sistema e app” e scegli “Ignora protezioni di sistema”."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "システム設定の「システムとアプリの保護の上書き」に dirtymac を追加し、「システム保護を上書き」を選択してください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "시스템 설정의 ‘시스템 및 앱 보호 기능 오버라이드’에 dirtymac을 추가하고 ‘시스템 보호 기능 오버라이드’를 선택하세요."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Voeg dirtymac in Systeeminstellingen toe onder ‘Opheffing systeem- en appbeveiliging’ en kies ‘Opheffing systeembeveiligingen’."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "W Ustawieniach systemowych dodaj dirtymac w sekcji „Obejście ochrony systemowej i aplikacji” i wybierz „Obejście ochrony systemowej”."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nos Ajustes do Sistema, adicione o dirtymac em “Ignorar Proteção do Sistema e dos Apps” e escolha “Ignorar Proteções do Sistema”."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "В Системных настройках добавьте dirtymac в раздел «Обход защиты системы и приложений» и выберите «Обойти защиту системы»."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sistem Ayarları’nda dirtymac’i “Sistem ve Uygulama Korumasını Geçersiz Kılma” bölümüne ekleyin ve “Sistem Korumalarını Geçersiz Kıl” seçeneğini seçin."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "У Системних налаштуваннях додайте dirtymac у розділ «Обхід захисту системи та програм» і виберіть «Обхід системних захистів»."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trong Cài đặt Hệ thống, thêm dirtymac vào “Ghi đè biện pháp bảo vệ hệ thống & ứng dụng” rồi chọn “Ghi đè biện pháp bảo vệ hệ thống”."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在“系统设置”的“系统与App保护覆盖”中添加 dirtymac，然后选择“覆盖系统保护”。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在「系統設定」的「覆蓋系統與App防護」中加入 dirtymac，然後選擇「覆蓋系統防護」。"
+          }
+        }
+      }
+    },
+    "macOS gave dirtymac limited access, so some input may get through during a lock.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS hat dirtymac nur eingeschränkten Zugriff gegeben, daher können während der Sperre einige Eingaben durchkommen."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS gave dirtymac limited access, so some input may get through during a lock."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS dio a dirtymac un acceso limitado, así que algunas entradas pueden pasar durante el bloqueo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS n’a accordé qu’un accès limité à dirtymac, certaines saisies peuvent donc passer pendant le verrouillage."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS memberi dirtymac akses terbatas, jadi sebagian input mungkin tetap lolos selama penguncian."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS ha concesso a dirtymac un accesso limitato, quindi durante il blocco alcuni input potrebbero passare."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS が dirtymac に許可したアクセスは限定的なため、ロック中も一部の入力が通る可能性があります。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS가 dirtymac에 제한된 접근만 허용하여 잠금 중에도 일부 입력이 전달될 수 있습니다."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS heeft dirtymac beperkte toegang gegeven, dus tijdens een vergrendeling kan er invoer doorkomen."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS przyznał dirtymac ograniczony dostęp, więc podczas blokady część danych wejściowych może się przedostać."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O macOS deu acesso limitado ao dirtymac, então algumas entradas podem passar durante o bloqueio."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS предоставила dirtymac ограниченный доступ, поэтому во время блокировки часть ввода может проходить."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS dirtymac’e sınırlı erişim verdi, bu yüzden kilit sırasında bazı girişler geçebilir."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS надала dirtymac обмежений доступ, тому під час блокування частина введення може проходити."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS chỉ cấp cho dirtymac quyền hạn chế, nên một số thao tác nhập vẫn có thể lọt qua khi khóa."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS 只授予了 dirtymac 有限的权限，因此锁定期间部分输入可能仍会生效。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS 只授予 dirtymac 有限的權限，因此鎖定期間部分輸入可能仍會生效。"
+          }
+        }
+      }
+    },
+    "The keyboard unlocked because the permission was turned off.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Die Tastatur wurde entsperrt, weil die Berechtigung deaktiviert wurde."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The keyboard unlocked because the permission was turned off."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El teclado se desbloqueó porque se desactivó el permiso."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le clavier a été déverrouillé car l’autorisation a été désactivée."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keyboard dibuka kuncinya karena izin dimatikan."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La tastiera è stata sbloccata perché l’autorizzazione è stata disattivata."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "権限がオフになったため、キーボードのロックを解除しました。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "권한이 꺼져 키보드 잠금이 해제되었습니다."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Het toetsenbord is ontgrendeld omdat de toestemming is uitgezet."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Klawiatura została odblokowana, ponieważ wyłączono uprawnienie."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O teclado foi desbloqueado porque a permissão foi desativada."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Клавиатура разблокирована, потому что разрешение было отключено."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "İzin kapatıldığı için klavyenin kilidi açıldı."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Клавіатуру розблоковано, бо дозвіл вимкнено."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bàn phím đã được mở khóa vì quyền bị tắt."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "权限已关闭，键盘已解锁。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "權限已關閉，鍵盤已解鎖。"
+          }
+        }
+      }
+    },
+    "Pressing the power button ends the lock.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Das Drücken des Ein-/Aus-Knopfs beendet die Sperre."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pressing the power button ends the lock."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pulsar el botón de encendido termina el bloqueo."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Appuyer sur le bouton d’alimentation met fin au verrouillage."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Menekan tombol daya mengakhiri penguncian."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Premere il pulsante di accensione termina il blocco."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "電源ボタンを押すとロックは終了します。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "전원 버튼을 누르면 잠금이 끝납니다."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Als je op de aan/uit-knop drukt, eindigt de vergrendeling."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Naciśnięcie przycisku zasilania kończy blokadę."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pressionar o botão de força encerra o bloqueio."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Нажатие кнопки питания снимает блокировку."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Güç düğmesine basmak kilidi sona erdirir."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Натискання кнопки живлення завершує блокування."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nhấn nút nguồn sẽ kết thúc khóa."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "按下电源按钮会结束锁定。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "按下電源按鈕會結束鎖定。"
+          }
+        }
+      }
+    },
+    "Ready for macOS 27.3": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bereit für macOS 27.3"
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ready for macOS 27.3"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Listo para macOS 27.3"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prêt pour macOS 27.3"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Siap untuk macOS 27.3"
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pronto per macOS 27.3"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS 27.3 に対応"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS 27.3 지원"
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Klaar voor macOS 27.3"
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gotowe na macOS 27.3"
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pronto para o macOS 27.3"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Готово к macOS 27.3"
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS 27.3’e hazır"
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Готово до macOS 27.3"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sẵn sàng cho macOS 27.3"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已适配 macOS 27.3"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已支援 macOS 27.3"
+          }
+        }
+      }
+    },
+    "macOS 27.3 moved the permission dirtymac needs. The panel now shows the new place and tells you when the access is too limited.": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS 27.3 hat die Berechtigung verschoben, die dirtymac braucht. Das Panel zeigt jetzt den neuen Ort und sagt dir, wenn der Zugriff zu eingeschränkt ist."
+          }
+        },
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS 27.3 moved the permission dirtymac needs. The panel now shows the new place and tells you when the access is too limited."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS 27.3 cambió de lugar el permiso que necesita dirtymac. El panel ahora muestra dónde está y te avisa si el acceso es demasiado limitado."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS 27.3 a déplacé l’autorisation dont dirtymac a besoin. Le panneau indique désormais le nouvel emplacement et vous prévient si l’accès est trop limité."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS 27.3 memindahkan izin yang diperlukan dirtymac. Panel kini menunjukkan tempat barunya dan memberi tahu Anda jika aksesnya terlalu terbatas."
+          }
+        },
+        "it": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS 27.3 ha spostato l’autorizzazione di cui dirtymac ha bisogno. Il pannello ora mostra la nuova posizione e ti avvisa se l’accesso è troppo limitato."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS 27.3 で dirtymac に必要な権限の場所が変わりました。パネルに新しい場所が表示され、アクセスが不十分な場合はお知らせします。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS 27.3에서 dirtymac에 필요한 권한의 위치가 바뀌었습니다. 이제 패널이 새 위치를 보여 주고 접근 권한이 부족하면 알려 줍니다."
+          }
+        },
+        "nl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS 27.3 heeft de toestemming verplaatst die dirtymac nodig heeft. Het paneel toont nu de nieuwe plek en laat het weten als de toegang te beperkt is."
+          }
+        },
+        "pl": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS 27.3 przeniósł uprawnienie, którego potrzebuje dirtymac. Panel pokazuje teraz nowe miejsce i informuje, gdy dostęp jest zbyt ograniczony."
+          }
+        },
+        "pt-BR": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "O macOS 27.3 mudou de lugar a permissão de que o dirtymac precisa. O painel agora mostra o novo local e avisa quando o acesso é limitado demais."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "В macOS 27.3 нужное dirtymac разрешение перенесли. Панель теперь показывает новое место и сообщает, если доступ слишком ограничен."
+          }
+        },
+        "tr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS 27.3, dirtymac’in ihtiyaç duyduğu iznin yerini değiştirdi. Panel artık yeni yeri gösteriyor ve erişim yetersizse haber veriyor."
+          }
+        },
+        "uk": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "У macOS 27.3 потрібний dirtymac дозвіл перенесли. Панель тепер показує нове місце й повідомляє, якщо доступ занадто обмежений."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS 27.3 đã chuyển vị trí của quyền mà dirtymac cần. Bảng điều khiển giờ chỉ ra vị trí mới và báo cho bạn khi quyền quá hạn chế."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS 27.3 移动了 dirtymac 所需权限的位置。面板现在会显示新位置，并在权限不足时提醒你。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS 27.3 移動了 dirtymac 所需權限的位置。面板現在會顯示新位置，並在權限不足時提醒你。"
+          }
+        }
+      }
     }
   },
   "version": "1.0"
