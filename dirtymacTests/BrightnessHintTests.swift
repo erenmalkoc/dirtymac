@@ -83,8 +83,8 @@ final class BrightnessHintTests: XCTestCase {
         }
     }
 
-    /// Measured with the hint taken out: 406 pt in most languages. The longest idle text
-    /// (Russian, 422 pt) and Ukrainian (412 pt) are shorter than the smallest panel with the hint
-    /// (432 pt in Korean and Chinese), so one threshold tells them apart.
-    private static let idleHeightWithoutHint: CGFloat = 406
+    /// Measured with the hint taken out: 345 pt in most languages. The longest idle text
+    /// (Russian, 361 pt) and Ukrainian (351 pt) are shorter than the smallest panel with the hint
+    /// (371 pt in Korean and Chinese), so one threshold tells them apart.
+    private static let idleHeightWithoutHint: CGFloat = 345
 }

@@ -50,17 +50,6 @@ final class NewLanguagesTests: XCTestCase {
         }
     }
 
-    func testTheHeaderSubtitleFitsWithoutBeingCut() throws {
-        // The popover header gives the subtitle one line of about 150 points.
-        let font = NSFont.preferredFont(forTextStyle: .caption1)
-        for language in added {
-            let bundle = language.bundle
-            let text = bundle.localizedString(forKey: "Keyboard utility", value: "", table: "Localizable")
-            let width = (text as NSString).size(withAttributes: [.font: font]).width
-            XCTAssertLessThanOrEqual(width, 150, "\(language.rawValue): \"\(text)\" is \(width) pt wide")
-        }
-    }
-
     func testDurationsAndDatesFormatInTheNewLanguages() {
         for language in added {
             let locale = Locale(identifier: language.rawValue)

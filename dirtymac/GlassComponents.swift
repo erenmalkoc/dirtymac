@@ -1,8 +1,8 @@
 import SwiftUI
 import AppKit
 
-/// Renders the app's bundle icon at an arbitrary size. Used in the
-/// popover header as the brand mark.
+/// Renders the app's bundle icon at an arbitrary size. Used in
+/// the setup and What's New windows as the brand mark.
 struct AppIconView: View {
     var size: CGFloat
 
@@ -67,41 +67,5 @@ private struct PowerButtonStyle: ButtonStyle {
             .scaleEffect(configuration.isPressed ? 0.96 : 1.0)
             .animation(.easeOut(duration: 0.12), value: configuration.isPressed)
             .contentShape(.circle)
-    }
-}
-
-/// Compact status indicator placed inline in the header. The dot color
-/// is the only signal of state; the elapsed timer is shown only when
-/// the keyboard is locked.
-struct StatusPill: View {
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
-    var isActive: Bool
-    var elapsed: String
-
-    var body: some View {
-        HStack(spacing: 6) {
-            Circle()
-                .fill(isActive ? Color.red : Color.green)
-                .frame(width: 7, height: 7)
-
-            Text(isActive ? "Locked" : "Ready")
-                .font(.caption)
-                .foregroundStyle(.primary)
-
-            if isActive {
-                Text(elapsed)
-                    .font(.caption)
-                    .monospacedDigit()
-                    .foregroundStyle(.secondary)
-                    .contentTransition(MotionPolicy.numberTransition(reduceMotion: reduceMotion))
-            }
-        }
-        .padding(.horizontal, 9)
-        .padding(.vertical, 4)
-        .background(.regularMaterial, in: .capsule)
-        .overlay(Capsule().strokeBorder(.separator.opacity(0.4), lineWidth: 0.5))
-        // Lock to intrinsic size so the pill never compresses when the
-        // adjacent header text expands (e.g. "Locked" → "Locked 00:12").
-        .fixedSize()
     }
 }

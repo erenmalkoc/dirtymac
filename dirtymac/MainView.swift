@@ -44,10 +44,6 @@ struct MainView: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            header
-
-            Divider()
-
             // Not while the keyboard is locked: that screen is for one thing.
             if !blocker.isActive {
                 UpdateNoticeView(openSettings: { showingSettings = true })
@@ -103,30 +99,6 @@ struct MainView: View {
                 blocker.refreshSecureInput()
             }
         }
-    }
-
-    // MARK: Header
-
-    private var header: some View {
-        HStack(spacing: 10) {
-            AppIconView(size: 36)
-
-            VStack(alignment: .leading, spacing: 1) {
-                Text("dirtymac")
-                    .font(.headline)
-                    .lineLimit(1)
-                Text("Keyboard utility")
-                    .font(.caption)
-                    .foregroundStyle(.secondary)
-                    .lineLimit(1)
-            }
-
-            Spacer()
-
-            StatusPill(isActive: blocker.isActive, elapsed: blocker.elapsedDisplay)
-        }
-        .padding(.horizontal, 14)
-        .padding(.vertical, 12)
     }
 
     // MARK: Content
