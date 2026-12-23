@@ -69,12 +69,18 @@ nonisolated enum LockStatusTitle {
         ])
     }
 
+    /// The start delay, counted down beside the icon. Only the number: the
+    /// panel has the sentence, and the item is kept as wide as its widest
+    /// text, so a sentence here left a gap of 100 points and more beside
+    /// the clock for the whole lock.
+    static func pendingText(_ seconds: Int) -> String { "\(seconds)…" }
+
     /// The longest things the title can say while a lock runs: the start
-    /// delay's wording with its widest number, the clock (one digit more
+    /// delay with its widest number, the clock (one digit more
     /// without a timer, which counts up) and the hold-Esc countdown. The
     /// menu bar item is made this wide and kept so, because an item that
     /// changes width moves the panel that hangs from it.
-    static func widestTexts(autoUnlockTotal: Int, pendingText: (Int) -> String) -> [String] {
+    static func widestTexts(autoUnlockTotal: Int) -> [String] {
         [
             pendingText(10),
             // Counting up has no end, so it gets the widest form.

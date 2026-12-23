@@ -441,9 +441,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         .sink { [weak self] state, countdown in
             guard let self, let button = self.statusItem?.button else { return }
             let (active, elapsed, escHold, total) = state
-            let pending = countdown.map {
-                String(localized: "Locking in \($0)…", bundle: LanguagePreference.current.bundle)
-            }
+            let pending = countdown.map(LockStatusTitle.pendingText)
             let text = LockStatusTitle.text(
                 isActive: active, escHold: escHold, autoUnlockTotal: total,
                 elapsed: elapsed, pendingLockText: pending
@@ -462,10 +460,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         statusItemWidthRelease = nil
         statusItemWidthReleaseWaitsForPanel = false
         guard statusItem.length == NSStatusItem.variableLength else { return }
-        let bundle = LanguagePreference.current.bundle
-        let texts = LockStatusTitle.widestTexts(autoUnlockTotal: autoUnlockTotal) {
-            String(localized: "Locking in \($0)…", bundle: bundle)
-        }
+        let texts = LockStatusTitle.widestTexts(autoUnlockTotal: autoUnlockTotal)
         statusItem.length = LockStatusTitle.reservedWidth(for: button, texts: texts)
     }
 

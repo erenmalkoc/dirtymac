@@ -21,6 +21,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - On macOS 27.3 and later **Grant Access** also opens System Settings when the access is still missing, because macOS may show no prompt there.
 
 ### Fixed
+- The menu bar item no longer leaves a wide gap beside the clock during a lock. It kept room for "Locking in 10…", over 100 points more than the clock needs in some languages. The start delay now counts down as a number there, and the panel still says the sentence.
 - An attempt to lock no longer removes dirtymac's permission entry when macOS answers "not trusted". Only the Grant Access button does, so one wrong answer cannot cost a working permission.
 
 ## [1.5.2] - 2026-12-07
