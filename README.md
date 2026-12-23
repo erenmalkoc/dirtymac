@@ -141,6 +141,7 @@ dirtymac/
 ├── SecureInput.swift          # Secure Event Input detection and policy
 ├── SessionWatcher.swift       # ends the lock on sleep, screen lock, user switch
 ├── SoundFeedback.swift        # sound cues
+├── Sounds/                    # their files, made by scripts/make-sounds.py
 ├── GlobalHotKey.swift         # Carbon hot-key presets
 ├── LaunchAtLogin.swift        # SMAppService login item
 ├── AppIntents.swift           # Spotlight / Shortcuts actions

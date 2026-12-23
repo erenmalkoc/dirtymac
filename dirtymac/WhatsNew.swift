@@ -34,6 +34,11 @@ enum WhatsNew {
                 title: "Ready for macOS 27.3",
                 detail: "macOS 27.3 moved the permission dirtymac needs. The panel now shows the new place and tells you when the access is too limited."
             ),
+            ReleaseNoteItem(
+                systemImage: "speaker.wave.2",
+                title: "New sounds",
+                detail: "Locking, counting down and unlocking have soft sounds of their own. Turn them off in Settings."
+            ),
         ]),
         ReleaseNote(version: "1.5.1", items: [
             ReleaseNoteItem(

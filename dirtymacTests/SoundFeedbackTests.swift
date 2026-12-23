@@ -3,7 +3,22 @@ import AppKit
 @testable import dirtymac
 
 final class SoundFeedbackTests: XCTestCase {
-    /// The cues use system sounds by name; if a macOS release renames
+    /// The app ships a short sound of its own for every cue. The tick has
+    /// to be over well before the next one, a second later.
+    func testEveryCueHasItsOwnShortSound() throws {
+        for cue in SoundCue.allCases {
+            let sound = try XCTUnwrap(SystemSounds.ownSound(for: cue), "\(cue): \(cue.resourceName).wav is not in the app")
+            XCTAssertGreaterThan(sound.duration, 0.05, "\(cue)")
+            XCTAssertLessThan(sound.duration, cue == .tick ? 0.3 : 1.5, "\(cue)")
+        }
+        XCTAssertEqual(Set(SoundCue.allCases.map(\.resourceName)).count, SoundCue.allCases.count)
+    }
+
+    func testAMissingFileIsNoSoundOfItsOwn() {
+        XCTAssertNil(SystemSounds.ownSound(for: .tick, in: Bundle(for: Self.self)))
+    }
+
+    /// The fallback uses system sounds by name; if a macOS release renames
     /// them, the preferred name fails here before users hear silence.
     func testEveryCueHasItsSystemSound() {
         for cue in SoundCue.allCases {

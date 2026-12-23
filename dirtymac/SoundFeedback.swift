@@ -1,6 +1,6 @@
 import AppKit
 
-/// Short system sounds that carry the lock's state when nobody looks at
+/// Short sounds that carry the lock's state when nobody looks at
 /// the screen — while cleaning, eyes are on the keys. Sparse on purpose:
 /// never one per keystroke.
 enum SoundCue: CaseIterable {
@@ -13,7 +13,19 @@ enum SoundCue: CaseIterable {
     /// Keys are getting past the lock (another app holds secure input).
     case warning
 
-    /// System sound names, preferred first.
+    /// dirtymac's own sound, made by scripts/make-sounds.py. System sounds
+    /// are also what alerts of other apps use, so a lock could be mistaken
+    /// for one of those.
+    var resourceName: String {
+        switch self {
+        case .locked: "cue-locked"
+        case .tick: "cue-tick"
+        case .unlocked: "cue-unlocked"
+        case .warning: "cue-warning"
+        }
+    }
+
+    /// System sounds to fall back on, preferred first.
     var soundNames: [String] {
         switch self {
         case .locked: ["Pop", "Bottle"]
@@ -80,9 +92,15 @@ final class SystemSounds: SoundPlaying {
         sound.play()
     }
 
+    static func ownSound(for cue: SoundCue, in bundle: Bundle = .main) -> NSSound? {
+        bundle.url(forResource: cue.resourceName, withExtension: "wav")
+            .flatMap { NSSound(contentsOf: $0, byReference: false) }
+    }
+
     func sound(for cue: SoundCue) -> NSSound? {
         if let cached = cache[cue] { return cached }
-        let sound = cue.soundNames.lazy.compactMap { NSSound(named: NSSound.Name($0)) }.first
+        let sound = Self.ownSound(for: cue)
+            ?? cue.soundNames.lazy.compactMap { NSSound(named: NSSound.Name($0)) }.first
         cache[cue] = sound
         return sound
     }
