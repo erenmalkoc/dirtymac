@@ -20,7 +20,7 @@ final class UpdateInterfaceTests: XCTestCase {
         )
         XCTAssertEqual(
             UpdateNoticeAction.actions(for: .available("1.5.0"), homebrew: false),
-            [.releaseNotes("1.5.0"), .download("1.5.0")]
+            [.update, .releaseNotes("1.5.0")]
         )
     }
 
@@ -35,7 +35,7 @@ final class UpdateInterfaceTests: XCTestCase {
 
     func testOnlyTheOpeningButtonsHaveAnAddressAndItIsOnGitHub() {
         let all: [UpdateNoticeAction] = [
-            .releaseNotes("1.5.0"), .copyBrewCommand, .download("1.5.0"), .viewReleases, .turnOnChecks, .later,
+            .releaseNotes("1.5.0"), .copyBrewCommand, .update, .cancelUpdate, .download("1.5.0"), .viewReleases, .turnOnChecks, .later,
         ]
         let withURL = all.filter { $0.url != nil }
         XCTAssertEqual(withURL, [.releaseNotes("1.5.0"), .download("1.5.0"), .viewReleases])

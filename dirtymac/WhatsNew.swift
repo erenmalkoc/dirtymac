@@ -28,6 +28,13 @@ enum WhatsNew {
     /// release without an entry shows no window to people who saw the
     /// one before it.
     static let catalog: [ReleaseNote] = [
+        ReleaseNote(version: "1.6.0", items: [
+            ReleaseNoteItem(
+                systemImage: "arrow.down.circle",
+                title: "Update from the panel",
+                detail: "When a new version is out, press Update. dirtymac downloads it, installs it and reopens."
+            ),
+        ]),
         ReleaseNote(version: "1.5.3", items: [
             ReleaseNoteItem(
                 systemImage: "lock.shield",

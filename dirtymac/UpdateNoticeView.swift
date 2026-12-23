@@ -7,19 +7,24 @@ import AppKit
 enum UpdateNoticeAction: Equatable {
     case releaseNotes(String)
     case copyBrewCommand
+    case update
     case download(String)
+    case cancelUpdate
     case viewReleases
     case turnOnChecks
     case later
 
-    /// A found version offers its notes and the way to install it: the
-    /// Homebrew command for people who installed with Homebrew, the disk
-    /// image for everyone else. A reminder offers the releases page, the
+    /// A found version offers the way to install it and its notes: the
+    /// Homebrew command for people who installed with Homebrew, the Update
+    /// button for everyone else, with the disk image if that fails. A reminder offers the releases page, the
     /// setting and "Later".
-    static func actions(for notice: UpdateChecker.Notice, homebrew: Bool) -> [UpdateNoticeAction] {
+    static func actions(for notice: UpdateChecker.Notice, homebrew: Bool, phase: UpdateInstaller.Phase = .idle) -> [UpdateNoticeAction] {
         switch notice {
         case .available(let version):
-            return [.releaseNotes(version), homebrew ? .copyBrewCommand : .download(version)]
+            if homebrew { return [.releaseNotes(version), .copyBrewCommand] }
+            if phase == .failed { return [.update, .download(version)] }
+            if phase.isBusy { return phase.canCancel ? [.cancelUpdate] : [] }
+            return [.update, .releaseNotes(version)]
         case .reminder:
             return [.viewReleases, .turnOnChecks, .later]
         }
@@ -31,7 +36,7 @@ enum UpdateNoticeAction: Equatable {
         case .releaseNotes(let version): UpdateCheck.notesURL(version: version)
         case .download(let version): UpdateCheck.dmgURL(version: version)
         case .viewReleases: UpdateCheck.releasesPage
-        case .copyBrewCommand, .turnOnChecks, .later: nil
+        case .copyBrewCommand, .update, .cancelUpdate, .turnOnChecks, .later: nil
         }
     }
 }
@@ -40,16 +45,18 @@ enum UpdateNoticeAction: Equatable {
 /// reminder for people who keep update checks off.
 struct UpdateNoticeView: View {
     @EnvironmentObject private var updates: UpdateChecker
+    /// Passed in so a test can use its own.
+    @ObservedObject var installer: UpdateInstaller = .shared
+    var homebrew = UpdateCheck.isHomebrewInstall()
     /// "Turn on update checks" goes to Settings, where the toggle sits
     /// next to the sentence that says what it sends.
     var openSettings: () -> Void
 
-    @State private var copied = false
-    private let homebrew = UpdateCheck.isHomebrewInstall()
+    @State private var copied: Bool = false
 
     var body: some View {
         if let notice = updates.notice {
-            let actions = UpdateNoticeAction.actions(for: notice, homebrew: homebrew)
+            let actions = UpdateNoticeAction.actions(for: notice, homebrew: homebrew, phase: installer.phase)
             VStack(alignment: .leading, spacing: 10) {
                 HStack(alignment: .top, spacing: 10) {
                     Image(systemName: notice.systemImage)
@@ -59,11 +66,14 @@ struct UpdateNoticeView: View {
                         .accessibilityHidden(true)
                     message(for: notice)
                         .font(.callout)
+                        .monospacedDigit()
                         .fixedSize(horizontal: false, vertical: true)
                 }
-                // Long languages do not fit side by side in 300 points.
-                WrappingRow(spacing: 8) { buttons(actions) }
-                    .padding(.leading, 30)
+                if !actions.isEmpty {
+                    // Long languages do not fit side by side in 300 points.
+                    WrappingRow(spacing: 8) { buttons(actions) }
+                        .padding(.leading, 30)
+                }
             }
             .padding(.horizontal, 14)
             .padding(.vertical, 12)
@@ -79,7 +89,15 @@ struct UpdateNoticeView: View {
     private func message(for notice: UpdateChecker.Notice) -> some View {
         switch notice {
         case .available(let version):
-            Text("dirtymac \(version) is available.")
+            switch installer.phase {
+            case .idle: Text("dirtymac \(version) is available.")
+            case .checking, .downloading(nil): Text("Downloading the update.")
+            case .downloading(let percent?): Text("Downloading the update: \(percent)%")
+            case .preparing: Text("Preparing the update.")
+            case .waitingForUnlock: Text("The update will be installed when the lock ends.")
+            case .installing: Text("Installing the update. dirtymac will reopen by itself.")
+            case .failed: Text("The update could not be installed. Try again or download it yourself.")
+            }
         case .reminder(let days):
             Text("It has been \(days) days since you installed this version. A newer one may be available. You can check the releases page, or turn on update checks in Settings.")
                 .foregroundStyle(.secondary)
@@ -101,7 +119,9 @@ struct UpdateNoticeView: View {
         switch action {
         case .releaseNotes: Text("Release notes")
         case .copyBrewCommand: Text(copied ? "Copied" : "Copy brew command")
+        case .update: Text(installer.phase == .failed ? "Try again" : "Update")
         case .download: Text("Download")
+        case .cancelUpdate: Text("Cancel")
         case .viewReleases: Text("View releases")
         case .turnOnChecks: Text("Turn on update checks")
         case .later: Text("Later")
@@ -119,6 +139,10 @@ struct UpdateNoticeView: View {
             NSPasteboard.general.setString(UpdateCheck.brewCommand, forType: .string)
             copied = true
             DispatchQueue.main.asyncAfter(deadline: .now() + 2) { copied = false }
+        case .update:
+            installer.update()
+        case .cancelUpdate:
+            installer.cancel()
         case .turnOnChecks:
             openSettings()
         case .later:

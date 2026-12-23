@@ -36,6 +36,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private(set) lazy var screenStayMenu = ScreenStayMenuController()
     private var screenStayObserver: AnyCancellable?
     private var updateObserver: AnyCancellable?
+    private var updateInstallObserver: AnyCancellable?
     private var lockTitleObserver: AnyCancellable?
     private var statusItemWidthRelease: DispatchWorkItem?
     private var statusItemWidthReleaseWaitsForPanel = false
@@ -491,6 +492,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
                 guard let self else { return }
                 self.updateIcon(active: self.blocker.isActive)
             }
+        // An update never restarts the app during a lock.
+        updateInstallObserver = blocker.$isActive
+            .combineLatest(blocker.$lockCountdown)
+            .map { $0 || $1 != nil }
+            .removeDuplicates()
+            // Also lets a start delay hand over to its lock without a gap.
+            .debounce(for: .milliseconds(300), scheduler: RunLoop.main)
+            .sink { UpdateInstaller.shared.isLocked = $0 }
     }
 
     private func updateIcon(active: Bool) {
