@@ -113,8 +113,10 @@ xcodebuild test -project dirtymac.xcodeproj -scheme dirtymac -destination 'platf
 dirtymac needs **Accessibility** access to intercept keyboard events. On first launch:
 
 1. Click the menu bar icon, then **Grant Access** in the popover.
-2. macOS will prompt you to enable dirtymac in **System Settings → Privacy & Security → Accessibility**.
-3. Toggle dirtymac on and reopen the popover.
+2. Allow dirtymac in **System Settings → Privacy & Security**:
+   - **macOS 27.3 and later:** add dirtymac under **System & App Protection Override** and choose **Override System Protections**. With **Choose Apps** some input may get through during a lock. The list now called Accessibility is only for assistive apps.
+   - **macOS 14 to 27.2:** switch dirtymac on under **Accessibility** (called **Device Control and Data Access** in macOS 27.0 to 27.2).
+3. Reopen the popover.
 
 The accessibility tap only swallows events; nothing is recorded, logged, or forwarded.
 
