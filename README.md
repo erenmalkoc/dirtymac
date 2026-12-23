@@ -34,7 +34,7 @@ Wiping crumbs out of a MacBook keyboard usually means dragging a Finder window f
 - Auto re-enables the event tap if macOS times it out
 - Settings with light / dark override and 17-language UI (runtime switching, no relaunch)
 - No Dock icon (`LSUIElement`)
-- Optional update checks, **off by default**: turn them on in Settings and dirtymac tells you when a new version is out. If you leave them off, it reminds you every 60 days to look for one yourself
+- Optional update checks, **off by default**: turn them on in Settings and dirtymac tells you when a new version is out, with an **Update** button that installs it. If you leave them off, it reminds you every 60 days to look for one yourself
 - No network access unless you turn on update checks, no analytics, no background daemons
 
 ## Install
@@ -149,6 +149,7 @@ dirtymac/
 ├── AppIntents.swift           # Spotlight / Shortcuts actions
 ├── UpdateCheck.swift          # pure rules for update checks and reminders, the one request
 ├── UpdateChecker.swift        # observable state behind the panel notice and Settings
+├── UpdateInstaller.swift      # the Update button: progress and Sparkle's callbacks
 ├── WhatsNew.swift             # one-time release notes window
 ├── MenuBarPopoverView.swift   # popover root: navigation, preferences, appearance + locale
 ├── MainView.swift             # keyboard lock control + inline full-lockdown confirmation
@@ -178,6 +179,9 @@ Required GitHub Secrets:
 | `NOTARY_KEY_BASE64` | `base64 -i AuthKey_XXXX.p8 \| pbcopy` |
 | `NOTARY_KEY_ID` | Key ID from App Store Connect → Users and Access → Keys |
 | `NOTARY_ISSUER_ID` | Issuer ID from the same page |
+| `SPARKLE_PRIVATE_KEY` | Private EdDSA key that signs updates, exported with Sparkle's `generate_keys --account dirtymac -x <file>` |
+
+The release also carries `appcast.xml`, made by [`scripts/make-appcast.sh`](scripts/make-appcast.sh). The **Update** button reads it from the latest release, so every release needs it. Keep a backup of the private key: without it, installed copies refuse new updates for a while.
 
 For local releases, run [`scripts/release.sh`](scripts/release.sh) with the same env vars (cert can stay in your login keychain).
 
@@ -186,6 +190,7 @@ For local releases, run [`scripts/release.sh`](scripts/release.sh) with the same
 dirtymac runs entirely on your Mac:
 
 - No network connections, unless you turn on **Settings → Updates → Check for updates**. It is off by default. When on, dirtymac asks GitHub once a day for the number of the latest release (`api.github.com/repos/erenmalkoc/dirtymac/releases/latest`) and nothing else. No identifier, cookie or usage data is sent, and nothing is stored by the request. As with any web request, GitHub can see your IP address. Turning it off stops all requests at once
+- The **Update** button (not shown for Homebrew installs) downloads the list of versions and the new disk image from this repository's GitHub releases, only when you click it. The request names dirtymac and its version, nothing about you or your Mac
 - With update checks off, a notice every 60 days (60, 120, 180 …) suggests looking for a new version yourself. It is computed from the date you installed this version and needs no connection. Its **View releases** button opens GitHub in your browser only when you click it
 - No telemetry, analytics, or crash reporting
 - No background processes — quitting the app fully releases the keyboard

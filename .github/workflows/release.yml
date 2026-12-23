@@ -91,6 +91,17 @@ jobs:
             exit 1
           fi
 
+      # Without it the build would only fail at its last step, and a
+      # release without an appcast breaks every Update button.
+      - name: Check the update signing key
+        env:
+          SPARKLE_PRIVATE_KEY: ${{ secrets.SPARKLE_PRIVATE_KEY }}
+        run: |
+          if [ -z "$SPARKLE_PRIVATE_KEY" ]; then
+            echo "::error::The SPARKLE_PRIVATE_KEY secret is not set"
+            exit 1
+          fi
+
       - name: Import Developer ID certificate
         env:
           DEVELOPER_ID_P12_BASE64: ${{ secrets.DEVELOPER_ID_P12_BASE64 }}
@@ -156,6 +167,7 @@ jobs:
           NOTARY_KEY_PATH:   ${{ runner.temp }}/notary.p8
           NOTARY_KEY_ID:     ${{ secrets.NOTARY_KEY_ID }}
           NOTARY_ISSUER_ID:  ${{ secrets.NOTARY_ISSUER_ID }}
+          SPARKLE_PRIVATE_KEY: ${{ secrets.SPARKLE_PRIVATE_KEY }}
         run: scripts/release.sh "${{ steps.version.outputs.version }}"
 
       # Nothing after this needs the signing identity or the notary key,
@@ -185,6 +197,7 @@ jobs:
           files: |
             build/release/dirtymac-${{ steps.version.outputs.version }}.dmg
             build/release/dirtymac-${{ steps.version.outputs.version }}.sha256
+            build/release/appcast.xml
           body: |
             ## Install via Homebrew
 

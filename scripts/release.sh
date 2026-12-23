@@ -21,12 +21,17 @@
 #   NOTARY_KEY_ID         the key ID shown in App Store Connect
 #   NOTARY_ISSUER_ID      issuer UUID shown in App Store Connect
 #
+# Optional:
+#   SPARKLE_PRIVATE_KEY   signs the appcast; without it the key in the
+#                         login keychain (account "dirtymac") is used
+#
 # Usage:
 #   scripts/release.sh 1.0.0
 #
 # Output:
 #   build/release/dirtymac-<version>.dmg  — notarized & stapled
 #   build/release/dirtymac-<version>.sha256  — for the Cask formula
+#   build/release/appcast.xml  — signed, read by the Update button
 
 set -euo pipefail
 
@@ -61,6 +66,9 @@ DMG_NAME="$APP_NAME-$VERSION.dmg"
 DMG_PATH="$BUILD_DIR/$DMG_NAME"
 EXPORT_OPTIONS="$BUILD_DIR/ExportOptions.plist"
 VERIFY_MNT="$BUILD_DIR/verify-mnt"
+DERIVED_DATA="$BUILD_DIR/DerivedData"
+SPARKLE_BIN="$DERIVED_DATA/SourcePackages/artifacts/sparkle/Sparkle/bin"
+DOWNLOAD_PREFIX="https://github.com/erenmalkoc/dirtymac/releases/download/v$VERSION/"
 
 rm -rf "$BUILD_DIR"
 mkdir -p "$BUILD_DIR"
@@ -107,6 +115,7 @@ xcodebuild archive \
     -scheme "$SCHEME" \
     -configuration Release \
     -archivePath "$ARCHIVE_PATH" \
+    -derivedDataPath "$DERIVED_DATA" \
     -destination 'generic/platform=macOS' \
     MARKETING_VERSION="$VERSION" \
     CURRENT_PROJECT_VERSION="$(date +%Y%m%d%H%M)" \
@@ -212,11 +221,15 @@ rm -rf "$VERIFY_MNT"
 SHA256=$(shasum -a 256 "$DMG_PATH" | awk '{print $1}')
 echo "$SHA256  $DMG_NAME" > "$BUILD_DIR/$APP_NAME-$VERSION.sha256"
 
+# ─── 9. appcast ──────────────────────────────────────────────────────
+echo "▸ signing the appcast"
+scripts/make-appcast.sh "$DMG_PATH" "$DOWNLOAD_PREFIX" "$SPARKLE_BIN" "$BUILD_DIR/appcast.xml"
+
 # ─── done ────────────────────────────────────────────────────────────
 echo
 echo "✓ release built — app and DMG both stapled"
 echo "  dmg:    $DMG_PATH"
 echo "  sha256: $SHA256"
 echo
-echo "Next: upload $DMG_NAME to GitHub Releases as v$VERSION,"
+echo "Next: upload $DMG_NAME and appcast.xml to GitHub Releases as v$VERSION,"
 echo "      then bump version + sha256 in your homebrew-tap Cask file."

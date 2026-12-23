@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.6.0] - Unreleased
+
+### Added
+- **An Update button.** When a new version is found, the panel offers **Update** instead of **Download**: dirtymac downloads it, checks its signature, installs it and reopens. During a lock the update waits until the lock ends. If it fails, the panel says so and offers the download again. Installs from Homebrew keep the brew command, so Homebrew's record stays right. Update checks stay off until you turn them on.
+- [Sparkle](https://sparkle-project.org) 2.11.1 does the installing, with its own checks, automatic installs and system profile switched off. Update files and the list of versions are signed with a key of their own on top of Apple's notarization.
+
 ## [1.5.3] - 2026-12-23
 
 ### Added
