@@ -336,6 +336,26 @@ struct LockConfiguration: Equatable {
         return cfg.effective
     }
 
+    /// The timer a new install starts with. Not over the limit that asks for
+    /// the Esc check, so the first lock stays a matter of two clicks.
+    static let newInstallAutoUnlockSeconds = escCheckAboveSeconds
+
+    /// From 1.5.3 on a new install locks the mouse and trackpad too. The
+    /// values are stored and not made the fallback of `load`: a missing
+    /// value has always meant "free" for the people who already use the
+    /// app, and must not start to freeze their mouse with an update.
+    /// Leaves every install alone that finished the setup or chose
+    /// anything about the lock.
+    static func applyNewInstallDefaults(in d: UserDefaults, onboarded: Bool) {
+        guard !onboarded,
+              [Key.mode, Key.blockMouseAndTrackpad, Key.autoUnlockSeconds, Key.autoUnlockAtMinutes]
+                .allSatisfy({ d.object(forKey: $0) == nil })
+        else { return }
+        d.set(LockMode.advanced.rawValue, forKey: Key.mode)
+        d.set(true, forKey: Key.blockMouseAndTrackpad)
+        d.set(newInstallAutoUnlockSeconds, forKey: Key.autoUnlockSeconds)
+    }
+
     /// 1.1.x let "Off" be picked while mouse lockdown was on. 1.2's
     /// picker no longer offers it and showed a blank selection, so such a
     /// stored value is raised to what the lock uses. Idempotent.

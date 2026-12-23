@@ -74,6 +74,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         // defaults (onboarding / What's New bookkeeping).
         guard ProcessInfo.processInfo.environment["XCTestConfigurationFilePath"] == nil else { return }
 
+        LockConfiguration.applyNewInstallDefaults(
+            in: .standard, onboarded: UserDefaults.standard.bool(forKey: Self.onboardedKey)
+        )
         LockConfiguration.normalizeStoredAutoUnlock(in: .standard)
         // A lock that never got to put the trackpad gestures back (the app
         // was killed or crashed during it) leaves them off: put them back.

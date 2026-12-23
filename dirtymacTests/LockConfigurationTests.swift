@@ -134,6 +134,33 @@ final class LockConfigurationTests: XCTestCase {
         XCTAssertNil(defaults.object(forKey: LockConfiguration.Key.autoUnlockSeconds))
     }
 
+    // MARK: New installs
+
+    func testANewInstallLocksTheMouseTooWithATimer() throws {
+        let defaults = try TestDefaults.make(self)
+        LockConfiguration.applyNewInstallDefaults(in: defaults, onboarded: false)
+        let c = LockConfiguration.load(from: defaults)
+        XCTAssertTrue(c.blockMouseAndTrackpad)
+        XCTAssertEqual(c.autoUnlockSeconds, 300)
+        XCTAssertFalse(c.requiresEscCheck)
+    }
+
+    func testAnUpdateNeverFreezesTheMouseOfSomeoneWhoDidNotAsk() throws {
+        let defaults = try TestDefaults.make(self)
+        let before = LockConfiguration.load(from: defaults)
+        LockConfiguration.applyNewInstallDefaults(in: defaults, onboarded: true)
+        XCTAssertEqual(LockConfiguration.load(from: defaults), before)
+        XCTAssertFalse(before.blockMouseAndTrackpad)
+        XCTAssertNil(defaults.object(forKey: LockConfiguration.Key.mode), "nothing is written")
+    }
+
+    func testAChoiceMadeBeforeTheSetupEndedIsKept() throws {
+        let defaults = try TestDefaults.make(self)
+        defaults.set(LockMode.basic.rawValue, forKey: LockConfiguration.Key.mode)
+        LockConfiguration.applyNewInstallDefaults(in: defaults, onboarded: false)
+        XCTAssertFalse(LockConfiguration.load(from: defaults).blockMouseAndTrackpad)
+    }
+
     // MARK: Longer locks
 
     func testTheChoicesAreSortedUniqueAndStartAtOff() {

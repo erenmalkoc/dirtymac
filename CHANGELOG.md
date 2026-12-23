@@ -16,6 +16,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The panel says during every lock that pressing the power button ends it. No app can block that button.
 
 ### Changed
+- **New installs lock the mouse and trackpad too,** with auto-unlock after 5 minutes. Hold Esc for 3 seconds to unlock sooner. Whoever already uses dirtymac keeps the settings they have.
 - **New sounds.** The lock, tick, unlock and warning cues are dirtymac's own instead of macOS's Pop, Tink, Glass and Funk, which other apps use for alerts too. They share one soft mallet voice: locking falls, unlocking rises, the tick is a short tap, the warning is two low knocks. They play at the same moments, about as loud as before, and the Play sounds setting still turns them off. `scripts/make-sounds.py` computes them.
 - On macOS 27.3 and later **Grant Access** also opens System Settings when the access is still missing, because macOS may show no prompt there.
 
