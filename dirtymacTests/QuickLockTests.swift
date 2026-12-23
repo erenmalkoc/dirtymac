@@ -76,8 +76,7 @@ final class QuickLockTests: XCTestCase {
         XCTAssertTrue(QuickLock.isOffered(storedConfiguration: stored()))
         XCTAssertTrue(QuickLock.isOffered(storedConfiguration: stored(mode: .advanced, mouse: false)))
         XCTAssertFalse(QuickLock.isOffered(storedConfiguration: stored(mode: .advanced, mouse: true)))
-        XCTAssertTrue(QuickLock.isOffered(storedConfiguration: stored(mode: .basic, mouse: true)),
-                      "Basic never freezes the mouse, whatever was stored")
+        XCTAssertFalse(QuickLock.isOffered(storedConfiguration: stored(mode: .basic, mouse: true)), "Basic freezes the mouse too")
     }
 
     // MARK: What gets locked
@@ -92,7 +91,7 @@ final class QuickLockTests: XCTestCase {
 
     func testBasicIgnoresWhatAdvancedOptionsWereStoredEarlier() {
         let configuration = QuickLock.configuration(
-            seconds: 60, storedConfiguration: stored(mode: .basic, modifiers: false, media: false, mouse: true))
+            seconds: 60, storedConfiguration: stored(mode: .basic, modifiers: false, media: false))
         XCTAssertTrue(configuration.blockModifierKeys, "Basic is a fixed set")
         XCTAssertTrue(configuration.blockMediaKeys)
         XCTAssertFalse(configuration.blockMouseAndTrackpad)

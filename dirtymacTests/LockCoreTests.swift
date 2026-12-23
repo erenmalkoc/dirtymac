@@ -29,19 +29,22 @@ final class LockCoreTests: XCTestCase {
         }
     }
 
-    func testBasicModeBlocksKeysModifiersAndMediaButNeverThePointer() {
-        // Whatever Advanced settings are stored, Basic is a fixed preset.
-        let stored = LockConfiguration(
-            mode: .basic,
-            blockModifierKeys: false,
-            blockMediaKeys: false,
-            blockMouseAndTrackpad: true,
-            autoUnlockSeconds: 60,
-            guardPointer: false
-        )
-        let expected = EventMask.bit(.keyDown) | EventMask.bit(.keyUp)
+    func testBasicModeBlocksEveryKeyAndThePointerOnlyWhenAsked() {
+        // Whatever Advanced settings are stored, Basic is a fixed preset of keys.
+        func stored(mouse: Bool) -> LockConfiguration {
+            LockConfiguration(
+                mode: .basic,
+                blockModifierKeys: false,
+                blockMediaKeys: false,
+                blockMouseAndTrackpad: mouse,
+                autoUnlockSeconds: 60,
+                guardPointer: false
+            )
+        }
+        let keys = EventMask.bit(.keyDown) | EventMask.bit(.keyUp)
             | EventMask.bit(.flagsChanged) | systemDefinedBit
-        XCTAssertEqual(mask(stored), expected)
+        XCTAssertEqual(mask(stored(mouse: false)), keys)
+        XCTAssertEqual(mask(stored(mouse: true)), keys | EventMask.pointerMask | EventMask.gestureBit)
     }
 
     func testAdvancedTogglesMapOneToOne() {

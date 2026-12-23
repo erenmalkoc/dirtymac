@@ -2,7 +2,7 @@ import XCTest
 @testable import dirtymac
 
 final class LockConfigurationTests: XCTestCase {
-    func testBasicModeIsAFixedSafePreset() {
+    func testBasicModeIsAFixedPresetOfKeysWithTheChosenMouseLock() {
         let c = LockConfiguration(
             mode: .basic,
             blockModifierKeys: false,
@@ -12,8 +12,8 @@ final class LockConfigurationTests: XCTestCase {
         ).effective
         XCTAssertTrue(c.blockModifierKeys)
         XCTAssertTrue(c.blockMediaKeys)
-        XCTAssertFalse(c.blockMouseAndTrackpad)
-        // The timer is the user's own choice, not part of the preset.
+        // The mouse lock and the timer are the user's own choice, not part of the preset.
+        XCTAssertTrue(c.blockMouseAndTrackpad, "a switch that is on must do something")
         XCTAssertEqual(c.autoUnlockSeconds, 60)
     }
 
@@ -87,7 +87,8 @@ final class LockConfigurationTests: XCTestCase {
         defaults.set(true, forKey: LockConfiguration.Key.blockMouseAndTrackpad)
         let c = LockConfiguration.load(from: defaults)
         XCTAssertEqual(c.mode, .basic)
-        XCTAssertFalse(c.blockMouseAndTrackpad)
+        XCTAssertTrue(c.blockMouseAndTrackpad)
+        XCTAssertEqual(c.autoUnlockSeconds, LockConfiguration.minMouseLockSeconds, "a frozen mouse always has a timer")
     }
 
     func testStoredAdvancedSettingsLoadWithTheSafetyRules() throws {
@@ -151,7 +152,27 @@ final class LockConfigurationTests: XCTestCase {
         LockConfiguration.applyNewInstallDefaults(in: defaults, onboarded: true)
         XCTAssertEqual(LockConfiguration.load(from: defaults), before)
         XCTAssertFalse(before.blockMouseAndTrackpad)
-        XCTAssertNil(defaults.object(forKey: LockConfiguration.Key.mode), "nothing is written")
+        XCTAssertNil(defaults.object(forKey: LockConfiguration.Key.blockMouseAndTrackpad), "nothing is written")
+    }
+
+    func testAMouseLockThatDidNothingInBasicModeIsRetiredOnce() throws {
+        let defaults = try TestDefaults.make(self)
+        defaults.set(LockMode.basic.rawValue, forKey: LockConfiguration.Key.mode)
+        defaults.set(true, forKey: LockConfiguration.Key.blockMouseAndTrackpad)
+        LockConfiguration.retireUnusedMouseLock(in: defaults)
+        XCTAssertFalse(LockConfiguration.load(from: defaults).blockMouseAndTrackpad, "the mouse was free before the update")
+        // Switched on from now on, it is a choice and stays.
+        defaults.set(true, forKey: LockConfiguration.Key.blockMouseAndTrackpad)
+        LockConfiguration.retireUnusedMouseLock(in: defaults)
+        XCTAssertTrue(LockConfiguration.load(from: defaults).blockMouseAndTrackpad)
+    }
+
+    func testAMouseLockUsedInAdvancedModeSurvivesTheUpdate() throws {
+        let defaults = try TestDefaults.make(self)
+        defaults.set(LockMode.advanced.rawValue, forKey: LockConfiguration.Key.mode)
+        defaults.set(true, forKey: LockConfiguration.Key.blockMouseAndTrackpad)
+        LockConfiguration.retireUnusedMouseLock(in: defaults)
+        XCTAssertTrue(LockConfiguration.load(from: defaults).blockMouseAndTrackpad)
     }
 
     func testAChoiceMadeBeforeTheSetupEndedIsKept() throws {
@@ -276,6 +297,6 @@ final class LockConfigurationTests: XCTestCase {
         for seconds in [0, 300, 600, 3600] {
             XCTAssertFalse(needs(seconds, mouse: false), "the mouse is free: clicking the icon is the way out")
         }
-        XCTAssertFalse(needs(900, mouse: true, mode: .basic), "Basic is a fixed preset")
+        XCTAssertTrue(needs(900, mouse: true, mode: .basic), "a frozen mouse needs the check in either mode")
     }
 }

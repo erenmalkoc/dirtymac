@@ -132,7 +132,7 @@ enum LockMode: String, CaseIterable, Identifiable {
 
 /// What the keyboard blocker should suppress, plus the auto-unlock
 /// timer. `current` reads UserDefaults; `effective` applies the safety
-/// rules (Basic is a fixed safe preset of keys and mouse, with the timer
+/// rules (Basic is a fixed preset of keys, with the mouse lock and the timer
 /// the user chose; full mouse lockdown forces a minimum auto-unlock so the
 /// user is never permanently trapped).
 struct LockConfiguration: Equatable {
@@ -214,7 +214,7 @@ struct LockConfiguration: Equatable {
     /// can end it early. With the mouse frozen the lock is never this long.
     static let longLockAboveSeconds = 60 * 60
 
-    /// Basic mode keeps the mouse free, so a timer is always safe there:
+    /// The timers Basic mode accepts (a frozen mouse then raises "none" to the minimum):
     /// none, or anything from 30 seconds to a day. Anything else means no timer.
     static func sanitizedAutoUnlock(_ seconds: Int) -> Int {
         seconds == 0 || (30...maxAutoUnlockSeconds).contains(seconds) ? seconds : 0
@@ -282,8 +282,8 @@ struct LockConfiguration: Equatable {
                 mode: .basic,
                 blockModifierKeys: true,
                 blockMediaKeys: true,
-                blockMouseAndTrackpad: false,
-                autoUnlockSeconds: Self.sanitizedAutoUnlock(seconds),
+                blockMouseAndTrackpad: blockMouseAndTrackpad,
+                autoUnlockSeconds: Self.clampedSeconds(Self.sanitizedAutoUnlock(seconds), mouseLocked: blockMouseAndTrackpad),
                 keepDisplayAwake: keepDisplayAwake,
                 startDelaySeconds: Self.sanitizedStartDelay(startDelaySeconds),
                 guardPointer: guardPointer,
@@ -351,9 +351,24 @@ struct LockConfiguration: Equatable {
               [Key.mode, Key.blockMouseAndTrackpad, Key.autoUnlockSeconds, Key.autoUnlockAtMinutes]
                 .allSatisfy({ d.object(forKey: $0) == nil })
         else { return }
-        d.set(LockMode.advanced.rawValue, forKey: Key.mode)
         d.set(true, forKey: Key.blockMouseAndTrackpad)
         d.set(newInstallAutoUnlockSeconds, forKey: Key.autoUnlockSeconds)
+    }
+
+    /// Set once the mouse lock counts in Basic mode as well (1.5.3).
+    static let basicMouseLockKey = "mouseLockCountsInBasicMode"
+
+    /// Before 1.5.3 only Advanced mode used the mouse lock. Switched on
+    /// there and then left for Basic, it stayed stored without doing
+    /// anything, and the first lock after an update would freeze a mouse
+    /// that was free the day before. So such a value is switched off, once.
+    static func retireUnusedMouseLock(in d: UserDefaults) {
+        guard !d.bool(forKey: basicMouseLockKey) else { return }
+        d.set(true, forKey: basicMouseLockKey)
+        let mode = LockMode(rawValue: d.string(forKey: Key.mode) ?? "") ?? .basic
+        if mode == .basic, d.bool(forKey: Key.blockMouseAndTrackpad) {
+            d.set(false, forKey: Key.blockMouseAndTrackpad)
+        }
     }
 
     /// 1.1.x let "Off" be picked while mouse lockdown was on. 1.2's
@@ -473,18 +488,14 @@ struct SettingsView: View {
                 .pickerStyle(.segmented)
                 .labelsHidden()
 
-                if lockMode == .basic {
-                    autoUnlockRow
-                        .font(.callout)
-                        .controlSize(.small)
-                        .padding(.top, 4)
-                }
-
                 if lockMode == .advanced {
                     advancedControls
                         .padding(.top, 4)
                         .transition(reduceMotion ? .opacity : .opacity.combined(with: .move(edge: .top)))
                 }
+
+                mouseControls
+                    .padding(.top, 4)
             }
 
             section("Before locking") {
@@ -591,12 +602,6 @@ struct SettingsView: View {
         }
         .padding(18)
         .animation(MotionPolicy.animation(.easeInOut(duration: 0.2), reduceMotion: reduceMotion), value: lockMode)
-        .onChange(of: lockMode) { _, _ in
-            // Switching to Advanced with the freeze on can leave a length
-            // the freeze does not allow.
-            let clamped = LockConfiguration.clampedSeconds(autoUnlockSeconds, mouseLocked: mouseFrozen)
-            if clamped != autoUnlockSeconds { autoUnlockSeconds = clamped }
-        }
         .animation(MotionPolicy.animation(.easeInOut(duration: 0.2), reduceMotion: reduceMotion), value: blockMouseAndTrackpad)
     }
 
@@ -604,6 +609,16 @@ struct SettingsView: View {
         VStack(alignment: .leading, spacing: 10) {
             Toggle("Block modifier keys", isOn: $blockModifierKeys)
             Toggle("Block media & brightness keys", isOn: $blockMediaKeys)
+        }
+        .font(.callout)
+        .toggleStyle(.switch)
+        .controlSize(.small)
+    }
+
+    /// In both modes. While only Advanced had it, a mouse lock switched on
+    /// there did nothing in Basic, and nothing said so.
+    private var mouseControls: some View {
+        VStack(alignment: .leading, spacing: 10) {
             Toggle("Block mouse & trackpad", isOn: $blockMouseAndTrackpad)
                 .onChange(of: blockMouseAndTrackpad) { _, on in
                     // Mouse lockdown removes the click-to-unlock exit, so
@@ -632,23 +647,17 @@ struct SettingsView: View {
         .controlSize(.small)
     }
 
-    /// The same picker in both modes. With the mouse free (Basic, or
-    /// Advanced without the freeze) any length is safe, so nothing is
-    /// held back.
+    /// The same picker in both modes. With the mouse free any length is
+    /// safe, so nothing is held back.
     private var autoUnlockRow: some View {
-        AutoUnlockControl(style: .settings, mouseFrozen: mouseFrozen)
+        AutoUnlockControl(style: .settings, mouseFrozen: blockMouseAndTrackpad)
             .onChange(of: autoUnlockSeconds) { _, seconds in
                 // LockConfiguration.effective clamps this anyway, so
                 // without the clamp here the picker would keep showing
                 // a duration the lock is not going to use.
-                let clamped = LockConfiguration.clampedSeconds(seconds, mouseLocked: mouseFrozen)
+                let clamped = LockConfiguration.clampedSeconds(seconds, mouseLocked: blockMouseAndTrackpad)
                 if clamped != seconds { autoUnlockSeconds = clamped }
             }
-    }
-
-    /// Whether the lock will freeze the mouse: only Advanced can.
-    private var mouseFrozen: Bool {
-        lockMode == .advanced && blockMouseAndTrackpad
     }
 
     private var startupControls: some View {
@@ -757,7 +766,7 @@ struct SettingsView: View {
     /// be clicked, so "Off" and anything under the minimum are not
     /// offered — the lock would silently override them anyway.
     private var offeredUnlockChoices: [Int] {
-        LockConfiguration.offeredChoices(mouseLocked: mouseFrozen)
+        LockConfiguration.offeredChoices(mouseLocked: blockMouseAndTrackpad)
     }
 
     @ViewBuilder

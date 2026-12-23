@@ -74,6 +74,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         // defaults (onboarding / What's New bookkeeping).
         guard ProcessInfo.processInfo.environment["XCTestConfigurationFilePath"] == nil else { return }
 
+        LockConfiguration.retireUnusedMouseLock(in: .standard)
         LockConfiguration.applyNewInstallDefaults(
             in: .standard, onboarded: UserDefaults.standard.bool(forKey: Self.onboardedKey)
         )
